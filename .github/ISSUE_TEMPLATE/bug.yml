@@ -1,0 +1,10 @@
+name: Something broke
+description: A command failed, or a film came out wrong
+body:
+  - type: textarea
+    attributes: { label: What happened, description: The command, what you expected, and what you got }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Output, render: text }
+  - type: input
+    attributes: { label: System, placeholder: macOS 15, Node 22, ffmpeg 7.1, Chrome }

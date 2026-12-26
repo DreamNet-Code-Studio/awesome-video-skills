@@ -1,0 +1,38 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Start a project from the template
+        run: node skills/awesome-video/scripts/new.mjs /tmp/film --format vertical
+      - name: Render it with sound
+        run: |
+          S=skills/awesome-video/scripts
+          node $S/render.mjs /tmp/film --timeline
+          node $S/sound.mjs /tmp/film
+          node $S/render.mjs /tmp/film --draft --blur 2
+          node $S/check.mjs /tmp/film --video build/draft.mp4
+      - name: Check an example film
+        run: |
+          (cd examples/one-dot && npm install --silent)
+          node skills/awesome-video/scripts/check.mjs examples/one-dot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result
+          path: |
+            /tmp/film/build/draft.mp4
+            /tmp/film/build/sheet.png
+            examples/one-dot/build/sheet.png
