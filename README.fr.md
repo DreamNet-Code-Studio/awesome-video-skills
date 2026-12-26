@@ -1,0 +1,88 @@
+<div align="center">
+
+<a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/latest"><img src="media/one-dot.webp" width="100%" alt="A yellow dot turns into shapes, a paper plane follows a curve, mountains go from noon to night, and words spin like a drum"></a>
+
+# Awesome Video Skills
+
+**Demandez une vidéo à Claude. Recevez-la terminée.**
+
+Une skill qui apprend à Claude à préparer, dessiner, animer, raconter, sonoriser et vérifier une vidéo.<br>Chaque image ci-dessus est du code écrit par Claude. Sans After Effects, sans banque d’images, sans modèle vidéo.
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · **Français** · [Deutsch](README.de.md) · [हिन्दी](README.hi.md) · [नेपाली](README.ne.md)
+
+</div>
+
+## Installation
+
+```bash
+npx skills add awesome-video-skills/awesome-video-skills
+```
+
+Ou dans Claude Code :
+
+```
+/plugin marketplace add awesome-video-skills/awesome-video-skills
+/plugin install awesome-video@awesome-video-skills
+```
+
+Il faut [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) et Chrome, Edge, Brave ou Chromium. Pour la narration, ajoutez [uv](https://docs.astral.sh/uv/). Ni compte, ni clé d’API, ni filigrane.
+
+## Ensuite, demandez
+
+> Fais une vidéo de lancement de 30 secondes pour ce dépôt. Regarde d’abord le README et l’application.
+
+> Explique en 40 secondes, avec une voix, pourquoi un QR code abîmé se lit encore.
+
+> Transforme `sales.csv` en vidéo verticale sur notre meilleur mois.
+
+> Réduis `interview.mov` aux 45 meilleures secondes, réchauffe un peu l’image et ajoute des sous-titres.
+
+## Films
+
+<!-- films -->
+<table>
+<tr>
+<td width="50%"><a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/broken-tiles.mp4"><img src="media/broken-tiles.webp" width="100%" alt="A wrecking ball smashes a QR code made of tiles, and a scanner still reads it"></a><br><b>Broken tiles</b> · 0:37 · <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/broken-tiles.mp4">▶ MP4</a> · <a href="examples/broken-tiles">&lt;/&gt;</a></td>
+<td width="50%"><a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/self-portrait.mp4"><img src="media/self-portrait.webp" width="100%" alt="Huge green letters on pink say: Nobody edited this video"></a><br><b>Self-portrait</b> · 0:34 · <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/self-portrait.mp4">▶ MP4</a> · <a href="examples/self-portrait">&lt;/&gt;</a></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/sky-pinball.mp4"><img src="media/sky-with.webp" width="62%" alt="The sky drawn as a pinball machine, where blue light bounces between air molecules"></a><br><b>Sky pinball</b> · 0:22 · <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/sky-pinball.mp4">▶ MP4</a> · <a href="examples/sky-pinball">&lt;/&gt;</a></td>
+<td align="center"><a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/one-dot.mp4"><img src="media/one-dot.webp" width="100%" alt="A dot becomes shapes, a path, mountains and type"></a><br><b>One dot</b> · 0:30 · <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/one-dot.mp4">▶ MP4</a> · <a href="examples/one-dot">&lt;/&gt;</a></td>
+</tr>
+</table>
+<!-- /films -->
+
+## Ce qu’elle sait faire
+
+| | |
+|---|---|
+| **Animation** | Formes qui se transforment, trajectoires, masques, ressorts, lettres à largeur variable, 3D, flou de mouvement |
+| **Caméra** | Avancées, travellings et parallaxe sur autant de plans que voulu |
+| **Montage** | Vraies images au photogramme près, variations de vitesse, recadrage, coupes en J et en L |
+| **Couleur** | Ombres, tons moyens, hautes lumières, grain, scènes qui passent de midi à la nuit |
+| **Voix** | Narration naturelle sur votre ordinateur, avec le temps de chaque mot pour les sous-titres |
+| **Son** | Musique et effets créés à partir de la timeline, atténués sous la voix, mixés à -14 LUFS |
+| **Formats** | Horizontal, vertical et carré, jusqu’à la 4K |
+
+## Pourquoi le résultat est différent
+
+**Décider avant de dessiner.** Claude écrit la phrase que la vidéo doit dire, choisit un univers visuel tiré du sujet et note les clichés interdits. Les dégradés violets sont sur la liste.
+
+**La voix donne le temps.** La narration est faite en premier : l’image tombe donc sur le mot.
+
+**Le son vient de l’image.** Chaque impact laisse une marque sur la timeline, et la bande-son est construite à partir de ces marques.
+
+**Elle se vérifie.** `check.mjs` mesure les textes trop petits, les mots qui se chevauchent, les couleurs illisibles, les phrases trop brèves, les moments figés et le volume. Puis Claude regarde une planche-contact et corrige ce que les chiffres ne voient pas.
+
+## Limites
+
+- Elle dessine et monte. Elle ne génère pas de personnes ni de lieux réalistes : apportez vos images, ou celles d’un modèle vidéo, et montez-les ici.
+- Claude mesure le son mais ne l’entend pas. Écoutez une fois avant de publier.
+- La musique intégrée est simple. Un morceau sous licence sert mieux un grand lancement, et la skill sait le mixer.
+- La voix est meilleure en anglais. Les autres langues marchent, avec une qualité inégale.
+
+## Contribuer
+
+Films, corrections et meilleurs conseils sont les bienvenus. Claude a traduit cette page : les corrections de lecteurs natifs sont précieuses. Voir [CONTRIBUTING.md](CONTRIBUTING.md), ou montrez vos films dans [Discussions](https://github.com/awesome-video-skills/awesome-video-skills/discussions).
+
+Code sous licence [MIT](LICENSE). Projet indépendant, sans lien avec Anthropic. Plus de détails dans la [version anglaise](README.md).
