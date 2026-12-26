@@ -16,7 +16,7 @@ errors.forEach(e => say('FAIL', 'page-error', null, e));
 
 const W = info.width, H = info.height, short = Math.min(W, H), tall = H > W;
 // Phones show a 1080-wide vertical video at about a third of its size, so it needs larger type.
-const minPx = short * (tall ? .033 : .026);
+const minPx = Math.floor(short * (tall ? .033 : .026));
 const safe = tall ? { l: W * .055, r: W * .055, t: H * .11, b: H * .17 } : { l: W * .04, r: W * .04, t: H * .04, b: H * .04 };
 await page.addStyleTag({ content: '*{pointer-events:auto!important}' });
 
