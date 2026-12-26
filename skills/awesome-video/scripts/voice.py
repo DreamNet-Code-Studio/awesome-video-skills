@@ -91,7 +91,7 @@ def main():
         if start < at - 0.01 and i:
             print(f"warning: line {line['id']} starts before the previous line has finished")
         end = start + dur
-        n = len(line["text"].split())
+        n = len(say.replace("-", " ").split())
         wpm = n / dur * 60
         print(f"{line['id']:<14}{start:7.2f}s  {dur:5.2f}s  {wpm:4.0f} wpm{'   fast: lower its speed or cut words' if wpm > 190 and n > 4 else ''}")
         result.append({"id": line["id"], "file": f"voice/{line['id']}.wav", "text": line["text"], "start": round(start, 3), "end": round(end, 3), "dur": round(dur, 3), "words": words(line["text"], start, end)})
