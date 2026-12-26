@@ -139,11 +139,11 @@
         from(target, props, t) { const p = {}; for (const k in props) { const v = props[k]; p[k] = typeof v === 'function' ? (i, n, e) => [v(i, n, e), k in REST ? REST[k] : base(e, k)] : [v, k in REST ? REST[k] : base(pick(el, target)[0], k)]; } return api.tween(target, p, t); },
         to(target, props, t) { return api.tween(target, props, t); },
         set(target, props, at) { return api.tween(target, props, { at: at || 0, dur: 1e-6, ease: 'linear' }); },
-        // Counts with tabular figures, so digits do not jitter.
+        // Counts with tabular figures, so digits do not jitter. It changes once per frame, so motion blur does not smear it.
         count(target, a, b, t) {
           t = Object.assign({ at: 0, dur: 1.2, ease: 'outExpo', format: n => Math.round(n).toLocaleString('en-US') }, t);
           const e = pick(el, target)[0], f = easing(t.ease); e.style.fontVariantNumeric = 'tabular-nums';
-          return api.frame(lt => { e.textContent = t.format(lerp(a, b, f(clamp((lt - t.at) / t.dur, 0, 1)))); });
+          return api.frame(lt => { const whole = Math.floor((lt + start) * opts.fps + 1e-6) / opts.fps - start; e.textContent = t.format(lerp(a, b, f(clamp((whole - t.at) / t.dur, 0, 1)))); });
         },
         type(target, t) { // typewriter; keeps the layout still by hiding, not removing
           t = Object.assign({ at: 0, cps: 24 }, t);

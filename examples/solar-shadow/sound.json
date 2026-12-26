@@ -1,0 +1,54 @@
+{
+ "bpm": 96,
+ "key": "D",
+ "mode": "major",
+ "chords": [
+  "I",
+  "vi",
+  "IV",
+  "V"
+ ],
+ "offset": 0,
+ "musicGain": -2,
+ "sections": [
+  {
+   "at": 0,
+   "layers": [
+    "pad"
+   ]
+  },
+  {
+   "at": 7.2,
+   "layers": [
+    "pad",
+    "bass",
+    "arp"
+   ]
+  },
+  {
+   "at": 14.5,
+   "layers": [
+    "pad"
+   ]
+  },
+  {
+   "at": 17,
+   "layers": []
+  },
+  {
+   "at": 21.5,
+   "layers": [
+    "pad",
+    "bass",
+    "kick",
+    "arp"
+   ]
+  },
+  {
+   "at": 26.5,
+   "layers": [
+    "pad"
+   ]
+  }
+ ]
+}

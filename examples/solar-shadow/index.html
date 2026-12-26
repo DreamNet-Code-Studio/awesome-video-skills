@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The shadow is the price</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --ink:#2a1030; --bone:#fff3dc; --verm:#c9321b; }
+  #stage { background:#f4a566; color:var(--ink); }
+  #world { position:absolute; inset:0; z-index:0; }
+  .hud { position:absolute; white-space:nowrap; z-index:1; }
+  #year { right:96px; top:36px; font-size:470px; font-weight:900; line-height:1; letter-spacing:-.045em; font-stretch:100%; font-variant-numeric:tabular-nums; }
+  .price { left:440px; top:650px; width:900px; height:190px; font-size:180px; line-height:190px; font-weight:900; letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
+  #lit { color:var(--bone); }
+  .mark { font-size:36px; font-weight:700; line-height:1.1; top:856px; transform:translateX(-50%); text-align:center; }
+  p { position:absolute; white-space:nowrap; font-weight:700; line-height:1.1; }
+  .line { left:96px; top:938px; font-size:58px; letter-spacing:-.015em; }
+  .src { left:96px; top:1008px; font-size:30px; font-weight:560; }
+  h1,h2 { position:absolute; white-space:nowrap; font-weight:900; letter-spacing:-.045em; line-height:.9; }
+  #zoom h1 { left:790px; top:370px; font-size:360px; }
+  #zoom p { left:816px; top:760px; font-size:54px; }
+  #field h1 { left:430px; top:92px; font-size:210px; }
+  #field p { left:438px; top:42px; font-size:50px; }
+  #field p.unit { left:auto; right:96px; top:49px; font-size:40px; }
+  #end { background:var(--bone); }
+  #end canvas { position:absolute; inset:0; }
+  #end h1 { right:96px; top:430px; font-size:400px; color:var(--verm); }
+  #end .l1 { right:104px; top:350px; font-size:62px; }
+  #end .cap { font-size:32px; font-weight:750; }
+  #end .src { left:auto; right:104px; top:834px; text-align:right; line-height:1.32; }
+</style>
+<div id="stage">
+  <canvas id="world" width="1920" height="1080"></canvas>
+  <div class="hud" id="year">1975</div>
+  <div class="hud price" id="price">$132.38</div>
+  <div class="hud price" id="lit" data-decor>$132.38</div>
+  <section id="hook"><p class="line">for one watt of solar panel<span id="yr" style="display:inline-block;white-space:pre">, in 2025 dollars</span></p><p class="src" data-allow="read">Source: Our World in Data, from IRENA and others</p></section>
+  <section id="rule"><p class="line">Shadow length = price of one watt</p></section>
+  <section id="fall"><p class="line">Price of one watt, in 2025 dollars</p></section>
+  <section id="zoom"><h1>$0.12</h1><p>2025, shown 45 times larger</p></section>
+  <section id="field"><p>In 1975, $132.38 bought 1 watt. In 2025:</p><h1>1,101 watts</h1><p class="unit">1 panel here = 1 watt</p></section>
+  <section id="end"><canvas width="1920" height="1080"></canvas>
+    <p class="cap" id="c0">1975: $132.38</p><p class="cap" id="c1">2025: $0.12</p>
+    <p class="l1">Price of solar panels, 1975 to 2025</p><h1>−99.9%</h1>
+    <p class="src" data-allow="read">Price per watt in constant 2025 US dollars. Panels only, not installation.<br>Global estimates before 2010, European market prices from 2010.<br>Source: IRENA (2025) and other sources, with major processing<br>by Our World in Data (CC BY 4.0)</p></section>
+</div>
+<script src="stage.js"></script>
+<script src="data.js"></script>
+<script src="build/voice.js"></script>
+<script>
+const v = Stage.video({ width:1920, height:1080, fps:30, background:'#f4a566' });
+const { map, lerp, clamp, mix } = Stage, $ = q => document.querySelector(q);
+const L = id => VOICE.at(id), last = id => L(id).words.at(-1).start, F = t => Math.round(t*30)/30;
+const INK='#2a1030', BONE='#fff3dc', PANEL='#14606a', CELL='#2f8a90';
+const usd = p => '$' + p.toFixed(2);
+
+// ---- time to year: runs, then rests on each spoken number
+const T = { rule:F(L('rule').start-.2), fall:F(L('y1980').start-.5), zoom:F(L('y2025').start+.35), field:F(L('field').start-.25), end:F(L('end').start-.3) };
+T.over = F(L('end').end + .8);
+const stops = [[0,1975],[T.fall,1975],[last('y1980'),1980],[last('y1980')+.75,1980],[last('y1990'),1990],[last('y1990')+.75,1990],[last('y2010')-.1,2010],[last('y2010')+.5,2010],[T.zoom-.1,2025]];
+const yearAt = t => { for (let i=1;i<stops.length;i++) if (t<stops[i][0]) { const [a,ya]=stops[i-1],[b,yb]=stops[i]; return ya===yb?ya:map(t,a,b,ya,yb,'inOutQuad'); } return 2025; };
+const priceAt = y => { const i=clamp(Math.floor(y)-1975,0,50), f=y-1975-i; return i>=50?PRICES[50][1]:lerp(PRICES[i][1],PRICES[i+1][1],f); };
+
+// ---- the sundial. World units are pixels at zoom 1; 11.5 px = 1 dollar
+const S=11.5, A=[290,650], D=[-120,190], H=330, MID=[230,745];
+const ctx=$('#world').getContext('2d',{willReadFrequently:true});
+const tri=(e,a,b,c)=> e<.5?mix(a,b,e*2):mix(b,c,e*2-1);
+const N=1101, COLS=92, ZF=.1, DX=18.9/ZF, DY=57/ZF;
+function poly(p,fill){ ctx.beginPath(); p.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q)); ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); }
+
+v.frame(t => {
+  if (t > T.end+1) return;
+  const y=yearAt(t), price=priceAt(y), len=price*S*map(t,0,.45,.8,1,'outBack'), el=Math.atan2(H,len), e=el/(Math.PI/2);
+  // camera
+  const zi=map(t,T.zoom+.4,T.zoom+1.5,0,1,'inOutCubic'), zo=map(t,T.field,T.field+1.25,0,1,'inOutCubic');
+  const z=zo>0?Math.exp(lerp(Math.log(45),Math.log(ZF),zo)):Math.exp(Math.log(45)*zi);
+  const w=(z-1)/44, k=zo>0?clamp(Math.log(45/z)/Math.log(45/ZF),0,1):0;
+  const ax=zo>0?lerp(600,110,k):lerp(MID[0],600,zi), ay=zo>0?lerp(560,1000,k):lerp(MID[1],560,zi);
+  const P=(x,yy)=>[ax+(x-MID[0])*z, ay+(yy-MID[1])*z];
+  // sky: flat rings around the sun
+  const horizon=zo>0?lerp(-100,318,map(zo,.35,1,0,1,'outCubic')):Math.max(-10,P(0,590)[1]);
+  const R=lerp(165,300,e), sx0=MID[0]-Math.cos(el)*R, sy0=MID[1]-H-Math.sin(el)*R;
+  const drift=map(t,0,T.fall,40,0,'linear');
+  const sun=zo>0?[225,lerp(-300,150,map(zo,.3,1,0,1,'outCubic'))]:P(sx0,sy0+drift);
+  const out=tri(e,'#b92a17','#ee8a4a','#8fc6b6'), inn=tri(e,'#f7682f','#ffc67c','#f3efd4');
+  const zz=zo>0?1:Math.min(z,6);
+  if (horizon>0) {
+    ctx.fillStyle=out; ctx.fillRect(0,0,1920,horizon+1); ctx.save(); ctx.beginPath(); ctx.rect(0,0,1920,horizon+1); ctx.clip();
+    for (let i=8;i>=1;i--) { ctx.beginPath(); ctx.arc(sun[0],sun[1],(105+i*165+6*Math.sin(t*1.6+i*.7))*zz,0,7); ctx.fillStyle=mix(inn,out,i/9); ctx.fill(); }
+    ctx.beginPath(); ctx.arc(sun[0],sun[1],108*zz,0,7); ctx.fillStyle=BONE; ctx.fill(); ctx.restore();
+  }
+  ctx.fillStyle=tri(e,'#ee8548','#f6b274','#f7cf9d'); ctx.fillRect(0,Math.max(0,horizon),1920,1080);
+
+  const panel=(x,yy,g,L2,lite)=>{
+    const a=[x,yy], b=[x+D[0],yy+D[1]], h=H*g;
+    poly([P(...a),P(a[0]+L2,a[1]),P(b[0]+L2,b[1]),P(...b)],INK);
+    poly([P(...a),P(...b),P(b[0],b[1]-h),P(a[0],a[1]-h)],PANEL);
+    ctx.strokeStyle=CELL; ctx.lineWidth=lite?1:Math.min(4*z,9);
+    ctx.beginPath(); const nx=lite?1:3, ny=lite?2:6;
+    for (let i=1;i<=nx-(lite?1:1);i++){ const f=i/nx; ctx.moveTo(...P(a[0]+D[0]*f,a[1]+D[1]*f)); ctx.lineTo(...P(a[0]+D[0]*f,a[1]+D[1]*f-h)); }
+    for (let i=1;i<ny;i++){ const f=i/ny*h; ctx.moveTo(...P(a[0],a[1]-f)); ctx.lineTo(...P(b[0],b[1]-f)); }
+    ctx.stroke();
+    if(!lite){ const q=[P(...a),P(...b),P(b[0],b[1]-h),P(a[0],a[1]-h)]; ctx.beginPath(); q.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); ctx.closePath(); ctx.strokeStyle=BONE; ctx.lineWidth=5; if(z<3) ctx.stroke(); }
+  };
+  // tide marks: where the shadow ended in every year already passed
+  if (zo===0 && z<4) for (let i=0;i<=50 && 1975+i<y-.02;i++) {
+    const x=A[0]+PRICES[i][1]*S, big=[0,5,15].includes(i);
+    ctx.beginPath(); ctx.moveTo(...P(x+D[0],A[1]+D[1])); ctx.lineTo(...P(x+D[0]-(big?10:7),A[1]+D[1]+(big?16:11))); ctx.strokeStyle=INK; ctx.globalAlpha=(big?1:.7)*map(t,T.zoom+.15,T.zoom+.45,1,0,'linear'); ctx.lineWidth=(big?6:3); ctx.stroke(); ctx.globalAlpha=1;
+  }
+  if (zo>0) {
+    const since=t-T.field-.95, cell=i=>{ const c=i%COLS, r=Math.floor(i/COLS); return [c,r]; };
+    for (let i=N-1;i>=0;i--) { const [c,r]=cell(i), d=Math.hypot(c/COLS,r/12*.6);
+      const g=i===0?1:map(since,d*.75,d*.75+.3,0,1,'outBack'); if (g>.01) panel(A[0]+c*DX,A[1]-r*DY,g,len,z<.6); }
+  } else panel(...A,1,len,false);
+  // the ray that ties sun, panel and tip together
+  const ray=Math.min(map(t,T.rule+.3,T.rule+1.2,0,1,'inOutCubic'),map(zi,0,.12,1,0,'linear'));
+  if (ray>0) { const s=P(sx0+Math.cos(el)*122,sy0+drift+Math.sin(el)*122), q=P(MID[0]+len,MID[1]); ctx.beginPath(); ctx.moveTo(...s); ctx.lineTo(lerp(s[0],q[0],ray),lerp(s[1],q[1],ray)); ctx.strokeStyle=BONE; ctx.lineWidth=5; ctx.setLineDash([16,12]); ctx.stroke(); ctx.setLineDash([]); }
+
+  // words that live through several scenes; they step on whole years, so they always show a row of the file
+  const yi=clamp(Math.floor(yearAt(Math.floor(t*30+1e-4)/30)+.001),1975,2025), hide=t>=T.zoom+.5, off=map(t,T.zoom+.2,T.zoom+.5,0,1,'inCubic');
+  $('#year').textContent=yi; $('#year').style.display=hide?'none':'';
+  for (const id of ['#price','#lit']) { $(id).textContent=usd(PRICES[yi-1975][1]); $(id).style.display=hide?'none':''; }
+  $('#year').style.transform=`translateY(${-560*off}px)`; for (const id of ['#price','#lit']) $(id).style.transform=`translateX(${1560*off}px)`;
+  const X=px=>px-440; // shadow outline in the box of the number
+  $('#lit').style.clipPath=`polygon(${X(A[0])}px 0px, ${X(A[0]+len)}px 0px, ${X(170+len)}px 190px, ${X(170)}px 190px)`;
+  document.querySelectorAll('.mark').forEach(m => m.style.display = !hide && y>+m.dataset.y+.02 ? '' : 'none');
+});
+for (const y of [1975,1980,1990]) { const m=document.createElement('div'); m.className='hud mark'; m.dataset.y=y; m.textContent=y; m.style.left=170+PRICES[y-1975][1]*S+'px'; m.style.display='none'; $('#stage').append(m); }
+
+v.scene('hook',{start:0,dur:T.rule,intent:'One watt used to be absurdly dear'}, s=>{
+  s.sfx('thud',.14,{gain:1.2});
+s.tween('#yr',{clipPath:['inset(-10% 100% -10% 0%)','inset(-10% -5% -10% 0%)']},{at:1.9,dur:.5,ease:'outQuart'});
+});
+v.scene('rule',{start:T.rule,dur:T.fall-T.rule,intent:'Teach the one rule: shadow is price'}, s=>{
+  s.tween('p',{clipPath:['inset(-10% 100% -10% 0%)','inset(-10% -5% -10% 0%)']},{at:.1,dur:.5,ease:'outQuart'}); s.sfx('whoosh',.75,{dur:.8,gain:.6});
+});
+v.scene('fall',{start:T.fall,dur:T.zoom+.5-T.fall,intent:'Fifty years of falling, as the sun climbs'}, s=>{
+  let n=0; for (let y=1976;y<=2025;y++) { let t=T.fall; while(yearAt(t)<y && t<30) t+=1/60; if (y%5===0) s.sfx('tick',t-T.fall,{note:[60,62,64,67,69,72,74,76,79,81][n++],gain:.8}); }
+});
+v.scene('zoom',{start:T.zoom+.5,dur:T.field-T.zoom-.5,intent:'Best moment: the shadow has gone'}, s=>{
+  const at=.8;
+  s.tween('h1',{clipPath:['inset(-10% 100% -10% 0%)','inset(-10% -5% -10% 0%)'],fontStretch:['62%','100%']},{at,dur:.5,ease:'outExpo'});
+  s.tween('p',{clipPath:['inset(-10% 100% -10% 0%)','inset(-10% -5% -10% 0%)']},{at:at+.2,dur:.35,ease:'outQuart'}); s.sfx('thud',at+.1,{gain:1.3});
+});
+v.scene('field',{start:T.field,dur:T.end-T.field+.6,intent:'Same money, 1,101 panels'}, s=>{
+  s.tween('p',{clipPath:['inset(-10% 100% -10% 0%)','inset(-10% -5% -10% 0%)']},{at:.75,dur:.45,stagger:1.1,ease:'outQuart'});
+  const at=1.55;
+  s.tween('h1',{clipPath:['inset(110% -5% -10% 0%)','inset(-10% -5% -10% 0%)'],y:[160,0]},{at,dur:.45,ease:'outExpo'});
+  s.sfx('whoosh',.6,{dur:1,gain:.7}); [60,64,67,72].forEach((n,i)=>s.sfx('pop',.8+i*.2,{note:n,gain:.7})); s.sfx('thud',at+.1,{gain:1});
+});
+v.scene('end',{start:T.end,dur:T.over-T.end,in:{type:'iris',dur:.6,x:11.7,y:13.9},intent:'The whole file in one picture, with its source'}, s=>{
+  const c=s.$('canvas').getContext('2d',{willReadFrequently:true}), k=1728/PRICES[0][1], y0=100, h=17.4;
+  s.frame(t=>{ c.clearRect(0,0,1920,1080); PRICES.forEach(([y,p],i)=>{ const w=Math.max(p*k,0)*map(t,.12+i*.012,.7+i*.012,0,1,'outExpo'); c.fillStyle=INK; c.fillRect(96,y0+i*h,w,12); }); });
+  s.set('#c0',{left:'96px',top:'56px'},0); s.set('#c1',{left:'96px',top:y0+51*h+2+'px'},0);
+  s.tween('.l1',{clipPath:['inset(-10% 0% -10% 100%)','inset(-10% -5% -10% 0%)']},{at:.45,dur:.5,ease:'outQuart'});
+  s.tween('h1',{fontStretch:['62%','100%'],clipPath:['inset(-10% 0% -10% 100%)','inset(-10% -5% -10% 0%)']},{at:.6,dur:.6,ease:'outExpo'});
+  s.sfx('chime',.75,{note:72});
+});
+v.ready();
+</script>
+</html>

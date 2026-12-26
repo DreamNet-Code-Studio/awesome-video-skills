@@ -1,0 +1,58 @@
+{
+ "voice": "bf_emma",
+ "speed": 0.92,
+ "lead": 0.3,
+ "gap": 0.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In 1975, one watt of solar panel cost $132.",
+   "say": "In nineteen seventy-five, one watt of solar panel cost a hundred and thirty-two dollars.",
+   "gap": 0.25,
+   "speed": 1.0
+  },
+  {
+   "id": "rule",
+   "text": "This shadow is that price. Now, watch the sun.",
+   "gap": 0.4,
+   "speed": 0.85
+  },
+  {
+   "id": "y1980",
+   "text": "By 1980, $37.",
+   "say": "By nineteen eighty: thirty-seven.",
+   "gap": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "y1990",
+   "text": "By 1990, $12.",
+   "say": "By nineteen ninety: twelve.",
+   "gap": 0.9
+  },
+  {
+   "id": "y2010",
+   "text": "By 2010, $2.50.",
+   "say": "By twenty ten: two dollars fifty.",
+   "gap": 1.0
+  },
+  {
+   "id": "y2025",
+   "text": "And in 2025? Twelve cents.",
+   "say": "And in twenty twenty-five? Twelve cents.",
+   "gap": 1.6
+  },
+  {
+   "id": "field",
+   "text": "So the money that bought one watt now buys eleven hundred.",
+   "gap": 0.8,
+   "speed": 0.84
+  },
+  {
+   "id": "end",
+   "text": "Same sun. Less than a thousandth of the price.",
+   "gap": 0.3,
+   "speed": 0.8
+  }
+ ]
+}
