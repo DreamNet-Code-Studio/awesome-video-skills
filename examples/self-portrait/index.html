@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Self-portrait</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --green: #0f3b2e; --pink: #ffb3cf; --red: #ff4a1c; --paper: #f6f1e7; --ink: #0c1f19; }
+  #stage { color: var(--ink); }
+  .mono { font-family: 'Martian Mono', monospace; font-weight: 500; font-size: 28px; letter-spacing: -.02em; }
+  .big { font-weight: 900; line-height: .84; letter-spacing: -.035em; }
+
+  /* 1 hook */
+  #hook { background: var(--pink); color: var(--green); }
+  .poster { position: absolute; inset: 0; background: var(--pink); color: var(--green); }
+  .poster .row { position: absolute; left: 84px; font-size: 330px; white-space: nowrap; transform-origin: 0 50%; }
+  .poster .r1 { top: 62px; } .poster .r2 { top: 372px; } .poster .r3 { top: 682px; }
+  .stamp { position: absolute; right: 80px; bottom: 48px; }
+
+  /* 2 page */
+  #page { background: var(--green); color: var(--paper); }
+  .code { position: absolute; left: 120px; top: 130px; width: 960px; font: 500 37px/1.78 'Martian Mono', monospace; letter-spacing: -.03em; }
+  .code div { white-space: pre; } .code b { font-weight: 500; color: var(--pink); } .code i { font-style: normal; color: #ff8a66; }
+  .screen { position: absolute; left: 1120px; top: 140px; width: 680px; height: 382px; overflow: hidden; }
+  .mini { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .strip { position: absolute; left: 0; top: 690px; height: 260px; width: 5000px; }
+  .fr { position: absolute; top: 0; width: 380px; height: 214px; overflow: hidden; }
+  .fr + .no { } .no { position: absolute; top: 228px; font-size: 26px; color: var(--pink); }
+  .slot { position: absolute; top: 0; width: 380px; height: 214px; border: 3px solid #ffb3cf88; }
+  .blob { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: #ffffff30; filter: blur(60px); }
+  .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+
+  /* 3 slop: made badly on purpose */
+  #slop { background: linear-gradient(135deg, #667eea, #764ba2 55%, #c04bd8); font-family: Helvetica, Arial, sans-serif; color: #fff; }
+  #slop .in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+  #slop h1 { font-size: 104px; font-weight: 700; letter-spacing: -.01em; }
+  #slop p { font-size: 40px; opacity: .92; }
+  #slop .cards { display: flex; gap: 32px; margin-top: 34px; }
+  #slop .card { width: 380px; height: 220px; border-radius: 28px; background: #ffffff2b; border: 1px solid #ffffff55; padding: 34px; font-size: 38px; font-weight: 600; display: flex; flex-direction: column; gap: 22px; }
+  #slop .dot { width: 60px; height: 60px; border-radius: 18px; background: #ffffff66; }
+  .slab { position: absolute; left: -40px; right: -40px; top: -40px; bottom: -40px; background: var(--red); color: var(--paper); display: flex; align-items: center; justify-content: center; }
+  .slab .big { font-family: Archivo; font-size: 860px; font-stretch: 100%; margin-top: -60px; }
+
+  /* 4 timeline */
+  #cutroom { background: var(--paper); }
+  #cutroom .cam { transform-origin: 0 50%; }
+  .head { position: absolute; left: 120px; top: 92px; font-size: 168px; font-stretch: 72%; }
+  .head span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+  .lane { position: absolute; left: 120px; width: 1680px; height: 128px; border-top: 3px solid var(--ink); }
+  .lane .mono { position: absolute; left: 0; top: 14px; }
+  .clip { position: absolute; bottom: 0; height: 74px; overflow: hidden; }
+  .needle { position: absolute; top: 400px; width: 5px; height: 566px; background: var(--red); margin-left: -2px; }
+  .needle::before { content: ''; position: absolute; left: -12px; top: -8px; border: 14px solid transparent; border-top: 20px solid var(--red); }
+
+  /* 5 check */
+  #check { background: var(--pink); }
+  .sheet { position: absolute; left: 120px; top: 130px; width: 1050px; height: 820px; background: var(--paper); }
+  .sheet .t { position: absolute; left: 70px; top: 60px; font-weight: 900; font-size: 118px; line-height: .9; letter-spacing: -.03em; font-stretch: 85%; width: 800px; }
+  .sheet .num { position: absolute; left: 70px; font-weight: 900; font-size: 250px; letter-spacing: -.05em; line-height: .8; color: var(--red); }
+  .sheet .foot { position: absolute; left: 70px; bottom: 66px; font-weight: 600; font-size: 46px; transform-origin: 0 100%; }
+  .sheet .lab { position: absolute; left: 640px; top: 452px; font-weight: 600; font-size: 46px; line-height: 1.1; width: 330px; }
+  .box { position: absolute; border: 7px solid var(--red); }
+  .notes { position: absolute; left: 1240px; top: 130px; width: 600px; }
+  .note { position: absolute; left: 0; font-weight: 900; font-size: 92px; line-height: .92; letter-spacing: -.03em; font-stretch: 78%; width: 600px; }
+  .note em { display: block; font: 500 28px/1.4 'Martian Mono', monospace; letter-spacing: -.03em; margin-top: 16px; }
+
+  /* 6 end */
+  #end { background: var(--green); color: var(--pink); }
+  #end .row { position: absolute; left: 110px; font-size: 300px; white-space: nowrap; }
+  .foot2 { position: absolute; left: 120px; right: 120px; bottom: 86px; display: flex; justify-content: space-between; align-items: end; }
+  .foot2 .mono { font-size: 38px; }
+</style>
+
+<div id="stage">
+  <section id="hook"><div class="poster big"><div class="row r1">Nobody</div><div class="row r2">edited</div><div class="row r3">this video.</div></div><div class="stamp mono" id="count" data-allow="read"></div></section>
+
+  <section id="page">
+    <div class="cam">
+      <div class="code" id="code"></div>
+      <div class="screen" data-decor><div class="mini" id="live"></div><div class="flash"></div></div>
+      <div class="strip" data-decor></div>
+    </div>
+  </section>
+
+  <section id="slop"><div class="blob" style="left:-200px;top:-260px"></div><div class="blob" style="left:1300px;top:500px;background:#ff8be055"></div><div class="in" data-allow="small contrast read overlap safe">
+      <h1>Unlock the Power of Video</h1><p>Seamless. Effortless. Next-generation.</p>
+      <div class="cards"><div class="card"><div class="dot"></div>Fast</div><div class="card"><div class="dot"></div>Smart</div><div class="card"><div class="dot"></div>Simple</div></div>
+    </div><div class="slab" data-allow="overlap read"><div class="big">No.</div></div></section>
+
+  <section id="cutroom">
+    <div class="cam">
+      <div class="head big"><span id="h1">Script first.</span><span id="h2">Voice sets the time.</span><span id="h3">Then picture and sound.</span></div>
+      <div id="lanes"></div><div class="needle"></div>
+    </div>
+  </section>
+
+  <section id="check">
+    <div class="sheet">
+      <div class="t">Rainfall in July</div>
+      <div class="num" id="num" data-allow="overlap contrast">312</div>
+      <div class="lab" id="lab" data-allow="overlap read">millimetres, twice the usual month</div>
+      <div class="foot" id="foot" data-allow="small contrast read">Source: made-up numbers for this shot</div>
+      <div class="box" id="b1"></div><div class="box" id="b2"></div><div class="box" id="b3"></div>
+    </div>
+    <div class="notes">
+      <div class="note" id="n1" style="top:0">Too small<em>12 px, needs 26</em></div>
+      <div class="note" id="n2" style="top:290px">Collides<em>two texts, one place</em></div>
+      <div class="note" id="n3" style="top:580px">Too pale<em>1.3:1, needs 3:1</em></div>
+    </div>
+  </section>
+
+  <section id="end">
+    <div class="row big" style="top:80px">Awesome</div><div class="row big" style="top:350px">Video</div><div class="row big" style="top:620px">Skills</div>
+    <div class="foot2"><div class="mono" id="url">github.com/awesome-video-skills</div><div class="mono" id="lic">Free. MIT licence.</div></div>
+  </section>
+</div>
+
+<script src="stage.js"></script>
+<script src="build/voice.js"></script>
+<script>
+const v = Stage.video({ width: 1920, height: 1080, fps: 30, background: '#0c1f19' });
+const L = id => VOICE.at(id), T = {
+  page: L('page').start - .35, slop: L('slop').start - .3, cut: L('voice').start - .3,
+  check: L('check').start - .3, end: L('end').start - .25, stop: L('end').end + 2.1,
+};
+// Type that opens like a lens: Archivo's width axis runs from 62% to 125%.
+const wide = (p, i) => { const k = Stage.ease('outExpo')(Stage.clamp((p - i * .09) / .9, 0, 1)); return Stage.lerp(62, [121, 125, 78][i], k); };
+const poster = (el, lt) => el.querySelectorAll('.row').forEach((r, i) => { r.style.fontStretch = wide(lt, i) + '%'; });
+
+v.scene('hook', { start: 0, dur: T.page, intent: 'Stop the scroll with a claim that the picture proves' }, s => {
+  s.frame(lt => poster(s.el, lt - .02));
+  s.tween('.row', { y: [340, 0] }, { at: -.12, dur: .7, ease: 'outExpo', stagger: .07 });
+  s.frame(lt => { s.$('#count').textContent = 'frame ' + String(Math.round(lt * v.fps)).padStart(4, '0') + ' of ' + Math.round(v.duration * v.fps); });
+  s.camera([{ at: 0, scale: 1 }, { at: T.page, scale: 1.045, ease: 'linear' }], '.poster');
+  s.sfx('thud', .12).sfx('tick', .3, { note: 84 }).sfx('tick', .42, { note: 88 });
+});
+
+v.scene('page', { start: T.page, dur: T.slop - T.page, in: { type: 'wipe', dir: 'up', dur: .45 }, intent: 'Show the source beside its picture' }, s => {
+  const at = L('page').start - T.page, shoot = L('page').words.find(w => /photo/.test(w.w)).start - T.page;
+  s.$('#code').innerHTML = ['<b>v</b>.scene(<i>\'hook\'</i>, 2.3, s => {', '  s.<b>tween</b>(<i>\'.row\'</i>, {', '    fontStretch: [<i>\'62%\'</i>, <i>\'125%\'</i>],', '    y: [340, 0],', '  }, { ease: <i>\'outExpo\'</i> });', '});'].map(l => '<div>' + l + '</div>').join('');
+  s.tween('#code div', { clipPath: ['inset(-10% 100% -10% 0%)', 'inset(-10% 0% -10% 0%)'] }, { at: .15, dur: .4, stagger: .13, ease: 'outCubic' });
+  for (let i = 0; i < 6; i++) s.sfx('key', .2 + i * .13, { gain: .8 });
+  const live = s.$('#live'); live.innerHTML = document.querySelector('.poster').outerHTML; live.style.transform = 'scale(' + 680 / 1920 + ')';
+  s.from('.screen', { x: 900 }, { at: .2, dur: .7, ease: 'outExpo' });
+  s.frame(lt => poster(live, Stage.clamp((lt - at) * .42, 0, 1.2)));
+  // The strip: twelve real frames of the poster, taken one after another.
+  const strip = s.$('.strip'), n = 12, gap = .15;
+  for (let i = 0; i < n; i++) {
+    const f = document.createElement('div'); f.className = 'fr'; f.style.left = 120 + i * 400 + 'px';
+    f.innerHTML = '<div class="mini" style="transform:scale(' + 380 / 1920 + ')">' + document.querySelector('.poster').outerHTML + '</div><div class="flash"></div>';
+    const no = document.createElement('div'); no.className = 'no mono'; no.style.left = 120 + i * 400 + 'px'; no.textContent = 'frame ' + String(i * 3).padStart(4, '0');
+    const slot = document.createElement('div'); slot.className = 'slot'; slot.style.left = f.style.left; strip.append(slot, f, no); poster(f, i * .1);
+    s.tween(slot, { clipPath: ['inset(0% 100% 0% 0%)', 'inset(0% 0% 0% 0%)'] }, { at: .5 + i * .07, dur: .5 });
+    const t = shoot + i * gap;
+    s.set([f, no], { opacity: 0 }, 0).set([f, no], { opacity: 1 }, t);
+    s.tween(f.querySelector('.flash'), { opacity: [1, 0] }, { at: t, dur: .3, ease: 'outQuad' });
+    s.sfx('tick', t, { gain: 1.1, note: 79 + (i % 4) * 2 });
+  }
+  s.tween('.strip', { x: [0, -(n - 4.3) * 400] }, { at: shoot + 3 * gap, dur: (n - 4) * gap + .5, ease: 'inOutQuad' });
+});
+
+v.scene('slop', { start: T.slop, dur: T.cut - T.slop, intent: 'Name the thing that everyone is tired of, then hit it' }, s => {
+  const w = L('slop').words, t = q => w.find(x => q.test(x.w)).start - T.slop, no = L('slop').end - T.slop + .28;
+  s.tween('h1', { opacity: [0, 1], y: [30, 0] }, { at: t(/Purple/) - .5, dur: .8, ease: 'inOutSine' });
+  s.tween('#slop p, .in p', { opacity: [0, .92], y: [30, 0] }, { at: t(/Centred/) - .1, dur: .8, ease: 'inOutSine' });
+  s.tween('.card', { opacity: [0, 1], y: [30, 0] }, { at: t(/Everything/), dur: .9, stagger: .22, ease: 'inOutSine' });
+  s.camera([{ at: 0, scale: 1 }, { at: no, scale: 1.05, ease: 'linear' }], '.in');
+  s.tween('.blob', { x: i => [0, i ? -260 : 300], y: i => [0, i ? -120 : 160] }, { at: 0, dur: no, ease: 'inOutSine' });
+  s.tween('.slab', { y: [-1240, 0] }, { at: no - .16, dur: .16, ease: 'inCubic' });
+  s.tween('.slab', { rotate: [-2.4, 0] }, { at: no, dur: .5, ease: 'spring(.5)' });
+  s.tween('.in', { scaleY: [1, .2], y: [0, 420] }, { at: no - .1, dur: .1, ease: 'linear' });
+  s.tween('.slab .big', { fontStretch: ['125%', '100%'], scale: [1.12, 1] }, { at: no, dur: .6, ease: 'spring(.35)' });
+  s.sfx('chime', t(/Purple/) - .3, { gain: .5, note: 72 }).sfx('riser', no - .1, { dur: 1.1, gain: .7 }).sfx('thud', no, { gain: 1.6 }).sfx('buzz', no, { gain: .8 });
+});
+
+v.scene('cutroom', { start: T.cut, dur: T.check - T.cut, in: { type: 'push', dir: 'left', dur: .5 }, intent: 'The real timeline of this film, built from its own data' }, s => {
+  const X = 1680, u = t => t / v.duration * X, t = id => L(id).start - T.cut, names = ['script', 'voice', 'picture', 'sound'], lanes = s.$('#lanes');
+  const heads = [['#h1', .1], ['#h2', t('timing') - .1], ['#h3', t('marks') - .1]];
+  heads.forEach(([q, at], i) => { s.tween(q, { clipPath: ['inset(-10% 100% -20% 0%)', 'inset(-10% 0% -20% 0%)'] }, { at, dur: .5, ease: 'outQuart' }); if (heads[i + 1]) s.tween(q, { clipPath: ['inset(-10% 0% -20% 0%)', 'inset(-10% 0% -20% 100%)'] }, { at: heads[i + 1][1] - .22, dur: .26, ease: 'inCubic' }); });
+  const el = names.map((n, i) => { const d = document.createElement('div'); d.className = 'lane'; d.style.top = 420 + i * 140 + 'px'; d.innerHTML = '<div class="mono" data-allow="read">' + n + '</div>'; lanes.append(d); return d; });
+  s.tween(el, { scaleX: [0, 1] }, { at: .2, dur: .7, stagger: .06, ease: 'outExpo' }); el.forEach(e => e.style.transformOrigin = '0 0');
+  // Drawn after every scene exists, so that the lanes hold real cuts and real cues.
+  window.drawLanes = () => {
+    const clip = (i, a, b, css) => { const c = document.createElement('div'); c.className = 'clip'; c.style.cssText = 'left:' + u(a) + 'px;width:' + Math.max(3, u(b - a) - 4) + 'px;' + css; el[i].append(c); return c; };
+    const A = VOICE.map(l => clip(0, l.start, l.end, 'background:repeating-linear-gradient(0deg,var(--ink) 0 7px,transparent 7px 17px)'));
+    const B = VOICE.map(l => clip(1, l.start, l.end, 'background:var(--green)'));
+    const C = v.scenes.map((x, i) => clip(2, x.start, x.end, 'background:' + ['#ffb3cf', '#0f3b2e', '#764ba2', '#d9cfb8', '#ffb3cf', '#0f3b2e'][i]));
+    const D = v.cues.map(c => { const h = 18 + Math.min(1.6, c.gain) * 32; return clip(3, c.t, c.t, 'width:5px;height:' + h + 'px;background:var(--red)'); });
+    const pop = (list, at, dur) => s.tween(list, { scaleY: [0, 1] }, { at, dur: .4, stagger: dur / list.length, ease: 'spring(.3)' });
+    [A, B, C, D].flat().forEach(e => e.style.transformOrigin = '0 100%');
+    pop(A, .35, .7); pop(B, t('timing') + .1, .9); pop(C, t('marks') + .1, .8); pop(D, t('marks') + 1.75, 1.2);
+  };
+  VOICE.forEach((l, i) => s.sfx('tick', t('timing') + .1 + i * .08, { gain: .6, note: 72 + [0, 3, 7, 10][i % 4] }));
+  for (let i = 0; i < 6; i++) s.sfx('pop', t('marks') + .12 + i * .13, { gain: .5, note: 57 + [0, 3, 7, 10, 12, 15][i] });
+  s.frame(lt => { s.$('.needle').style.left = 120 + u(T.cut + lt) + 'px'; });
+  s.camera([{ at: t('marks') + 1.4, scale: 1, x: 0 }, { at: t('marks') + 3.4, scale: 1.09, x: -60, ease: 'inOutSine' }]);
+});
+
+v.scene('check', { start: T.check, dur: T.end - T.check, in: { type: 'cover', dir: 'up', dur: .45 }, intent: 'Show three faults being found, then fixed at once' }, s => {
+  const t = id => L(id).start - T.check, fix = L('pale').end - T.check + .3;
+  s.from('.sheet', { rotate: -3 }, { at: 0, dur: .8, ease: 'spring(.2)' });
+  const F = { small: ['#foot', '#b1', '#n1'], hit: ['#lab', '#b2', '#n2'], pale: ['#num', '#b3', '#n3'] };
+  const at = { '#b1': [54, 712, 256, 52], '#b2': [270, 440, 350, 176], '#b3': [50, 412, 500, 232] };
+  Object.entries(F).forEach(([id, [, b, n]], i) => {
+    const [x, y, w, h] = at[b]; Object.assign(s.$(b).style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    s.set(b, { opacity: 0 }, 0).tween(b, { opacity: [0, 1], scale: [1.5, 1] }, { at: t(id), dur: .22, ease: 'outCubic' });
+    s.tween(n, { clipPath: ['inset(-5% 100% -5% 0%)', 'inset(-5% 0% -5% 0%)'] }, { at: t(id), dur: .4 });
+    s.tween(b, { opacity: 0 }, { at: fix, dur: .12, ease: 'linear' });
+    s.sfx('buzz', t(id), { gain: .8 });
+  });
+  // Faults, then the fix.
+  s.$('#num').style.top = '440px';
+  s.tween('#num', { color: ['#e3d3c3', '#e23a10'] }, { at: fix, dur: .4 });
+  s.tween('#lab', { x: [-350, 0] }, { at: fix, dur: .55, ease: 'spring(.25)' });
+  s.tween('#foot', { scale: [.26, 1] }, { at: fix, dur: .55, ease: 'spring(.25)' });
+  s.tween('.note', { color: ['#0c1f19', '#0f3b2e'] }, { at: fix, dur: .2 });
+  s.sfx('whoosh', fix, { gain: .8 }).sfx('chime', fix + .1, { note: 76 });
+});
+
+v.scene('end', { start: T.end, dur: T.stop - T.end, intent: 'Name, place, price' }, s => {
+  s.frame(lt => s.$$('.row').forEach((r, i) => { r.style.fontStretch = Stage.map(lt - i * .08, 0, .9, 62, [112, 125, 125][i], 'outExpo') + '%'; }));
+  s.tween('.row', { x: [-1500, 0] }, { at: -.1, dur: .6, stagger: .08, ease: 'outExpo' });
+  s.tween('#url', { clipPath: ['inset(-20% 100% -20% 0%)', 'inset(-20% 0% -20% 0%)'] }, { at: .7, dur: .5 });
+  s.tween('#lic', { clipPath: ['inset(-20% 100% -20% 0%)', 'inset(-20% 0% -20% 0%)'] }, { at: L('end').words[3].start - T.end, dur: .5 });
+  s.sfx('thud', .05, { gain: 1.2 }).sfx('chime', L('end').words[3].start - T.end, { note: 81 });
+});
+drawLanes();
+v.ready();
+</script>
+</html>
