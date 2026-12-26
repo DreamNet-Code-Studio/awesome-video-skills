@@ -39,7 +39,7 @@ Sound is half of why a film feels finished. `sound.mjs` makes music, effects and
     { "at": 17,   "layers": ["pad", "bass", "kick", "clap", "hat", "arp"] } ] }
 ```
 
-- Layers: `pad bass kick clap hat arp`. Change them where scenes change. Taking layers away is stronger than adding them.
+- Layers: `pad bass kick clap hat arp`. Change them where scenes change. Taking layers away is stronger than adding them. A pad starts on a bar line and rings for the bar, so to stop the music on a beat, end its section one bar earlier.
 - Tempo: 80 to 95 calm, 100 to 115 explaining, 120 to 130 launch energy.
 - At 120 bpm a beat is 0.5 s and a bar is 2 s, so scenes of 2, 4 and 6 s fall on bars. Set `offset` so that beat one meets the first hit.
 - `"file": "music/track.mp3"` uses a track that the user has the right to publish, ducked and levelled in the same way.
