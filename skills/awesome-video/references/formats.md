@@ -32,7 +32,7 @@ Do not crop the wide film. Lay it out again: stack things that were side by side
 
 ```bash
 # Small looping preview for a README (GitHub shows WebP and GIF in the page, but not a committed MP4)
-ffmpeg -i build/video.mp4 -vf "fps=15,scale=800:-2" -loop 0 -quality 70 preview.webp
+uv run $SKILL/scripts/preview.py DIR/build/video.mp4 preview.webp --from 2 --dur 8 --width 800
 # Smaller MP4 for the web
 ffmpeg -i build/video.mp4 -c:v libx264 -crf 23 -preset slow -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart small.mp4
 # A cover image
