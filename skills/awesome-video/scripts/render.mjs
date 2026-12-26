@@ -3,7 +3,7 @@
 //   node render.mjs [project] [--out build/video.mp4] [--draft] [--from s --to s]
 //                   [--still s[,s...]] [--blur 4] [--workers 3] [--scale 2] [--crf 16] [--no-audio]
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { args, browser, die, open, playwright, run, serve, ts } from './lib.mjs';
 
@@ -32,6 +32,9 @@ if (n < 1) die('Nothing to render: check --from and --to.');
 const out = resolve(dir, a.out || (a.draft ? 'build/draft.mp4' : 'build/video.mp4')); mkdirSync(dirname(out), { recursive: true });
 const workers = Math.min(+(a.workers || 3), Math.ceil(n / 15)), size = Math.ceil(n / workers), t0 = Date.now();
 let count = 0, last = 0;
+const encoders = new Set();
+const mine = () => readdirSync(build).filter(f => f.startsWith(`part-${process.pid}-`) || f === `parts-${process.pid}.txt`).forEach(f => rmSync(join(build, f)));
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { encoders.forEach(e => e.kill('SIGKILL')); mine(); process.exit(1); });
 
 // Each worker renders one run of frames to a lossless-looking part; parts are then joined.
 async function part(i) {
@@ -40,7 +43,8 @@ async function part(i) {
   // 180-degree shutter: average `blur` samples taken across the first half of the frame.
   const vf = blur > 1 ? ['-vf', `tmix=frames=${blur},select='eq(mod(n,${blur}),${blur - 1})',setpts=N/(${fps}*TB)`] : [];
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps * blur), '-i', '-', ...vf, '-r', String(fps), '-c:v', 'libx264', '-preset', 'ultrafast', '-qp', '6', '-pix_fmt', 'yuv444p', file], { stdio: ['pipe', 'inherit', 'inherit'] });
-  const end = new Promise((ok, no) => ff.on('close', c => c ? no(new Error('ffmpeg exited with ' + c)) : ok()));
+  encoders.add(ff);
+  const end = new Promise((ok, no) => ff.on('close', c => encoders.delete(ff) && c ? no(new Error('ffmpeg exited with ' + c)) : ok()));
   for (let f = lo; f < hi; f++) {
     for (let k = 0; k < blur; k++) {
       await page.evaluate(t => window.__video.seek(t), from + (f + (k / blur) * .5) / fps);
@@ -63,5 +67,5 @@ run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', l
   '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2:in_range=full:out_range=tv:out_color_matrix=bt709:flags=lanczos,format=yuv420p',
   '-c:v', 'libx264', '-preset', a.draft ? 'veryfast' : 'slow', '-crf', String(a.crf || (a.draft ? 26 : 16)), '-maxrate', `${Math.round(18 * scale * scale)}M`, '-bufsize', `${Math.round(36 * scale * scale)}M`, '-profile:v', 'high', '-r', String(fps),
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-t', String(n / fps), out]);
-parts.forEach(p => rmSync(p)); rmSync(list);
+mine();
 console.log(`${out}  ${info.width * scale}x${info.height * scale}, ${ts(n / fps)}, ${n} frames, ${audio ? 'with' : 'no'} audio, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
