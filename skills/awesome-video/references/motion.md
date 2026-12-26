@@ -64,7 +64,7 @@ Set `perspective: 1400px` on the scene and `transform-style: preserve-3d` on wha
 
 `render.mjs --blur 4` averages four moments inside each frame, as a camera shutter does. Fast moves become smooth instead of stepping. It multiplies render time, so leave it off for drafts.
 
-Blur also smears a running counter, because it averages several digits. Count in fewer, larger steps, or land the number early and hold it.
+Blur averages several moments, so a number that you change yourself in `s.frame` turns into a smear. Change it on whole frames only: `Math.floor(t * 30) / 30`. `s.count` already does this.
 
 If an object travels further between two samples than its own outline is wide, you see separate ghosts. Test the fastest second before the full render, `--from 3 --to 4 --blur 4`, and use 8 or slow the move if it breaks up.
 

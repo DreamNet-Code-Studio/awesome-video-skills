@@ -70,7 +70,7 @@ Every `at` is in seconds from the start of the scene. Calls chain.
 
 - `v.captions(VOICE)` adds captions. Words get the class `on` once spoken and `now` while spoken; set `--caption-on` and `--caption-now`. Skip lines that are already on screen: `v.captions(VOICE.filter(l => l.id !== 'hook'))`.
 - `v.grain(.14)` adds film grain, which makes files several times larger. `v.grade({lift, gamma, gain, saturation}, selector?)` grades all or part.
-- `v.frame(t => ...)` runs on every frame of the film, in film time. Use it for an object that lives through several scenes; put its element in `#stage`, outside the scenes, with its own `z-index`.
+- `v.frame(t => ...)` runs on every frame of the film, in film time. Use it for an object that lives through several scenes; put its element in `#stage`, outside the scenes. Scenes are stacked 1, 2, 3 and so on in the order you add them (or by their `z`), so give it a `z-index` between the scenes it should sit between. It runs for the whole film: hide the element when it is not wanted.
 - `v.sfx(kind, seconds, options)` marks a sound in film time. `s.sfx` uses scene time.
 
 ## Timing to a voice

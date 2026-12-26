@@ -66,6 +66,7 @@ You may add another open font to `fonts/`, with its licence. One family used acr
 - One message for each chart, written as its title: "Rain doubled in July", not "Rainfall by month".
 - Remove the grid, the legend and most ticks. Label the line itself, in 36 px or larger.
 - Animate the variable that means something: time runs left to right, bars grow from zero.
-- State the source on screen. Bars start at zero.
+- State the source on screen, in 30 px or more, for as long as the chart is up. Nobody reads it at speed, so mark it `data-allow="read"`. Bars start at zero.
+- Say what the unit is, and for money, which year's money. If the method changes partway through the series, say so on the same line.
 - A QR code must scan. Keep four empty modules around it, no pale lines between dark modules, and only faint texture inside them. Compression, blur and small players all make it harder to read.
 - Do not show a whole interface. Rebuild the part that matters at 2 to 3 times its size, and hide the rest.
