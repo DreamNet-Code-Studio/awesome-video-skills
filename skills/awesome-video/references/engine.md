@@ -70,7 +70,8 @@ Every `at` is in seconds from the start of the scene. Calls chain.
 
 - `v.captions(VOICE)` adds captions. Words get the class `on` once spoken and `now` while spoken; set `--caption-on` and `--caption-now`. Skip lines that are already on screen: `v.captions(VOICE.filter(l => l.id !== 'hook'))`.
 - `v.grain(.14)` adds film grain, which makes files several times larger. `v.grade({lift, gamma, gain, saturation}, selector?)` grades all or part.
-- `v.sfx(kind, seconds, options)` marks a sound in film time.
+- `v.frame(t => ...)` runs on every frame of the film, in film time. Use it for an object that lives through several scenes; put its element in `#stage`, outside the scenes, with its own `z-index`.
+- `v.sfx(kind, seconds, options)` marks a sound in film time. `s.sfx` uses scene time.
 
 ## Timing to a voice
 
@@ -85,7 +86,7 @@ v.scene('page', { start: at('page') - .3, dur: at('end') - at('page') }, s => {
 
 ## Marks for the checker
 
-- `data-decor`: texture or a picture of text, not for reading. The checker skips it.
+- `data-decor`: texture or a picture of text, not for reading. The checker skips it and everything inside it, so mark the smallest element.
 - `data-allow="small safe overlap contrast read"`: this breaks a rule on purpose. List only the rules that you mean.
 
 ## Commands
@@ -108,4 +109,4 @@ v.scene('page', { start: at('page') - .3, dur: at('end') - at('page') }, s => {
 - **State in `s.frame`:** compute from `t` alone. `count++` will differ when the renderer splits the film between workers.
 - **Clipped letters:** `inset(0% ...)` cuts descenders. Use `-10%` at the top and bottom.
 - **Blur is slow** on large areas, and so are SVG filters. Prefer a picture that is already blurred.
-- **Canvas and WebGL:** draw inside `s.frame`, but keep words in HTML, because the checker cannot read a canvas. For WebGL, set `preserveDrawingBuffer: true`.
+- **Canvas and WebGL:** draw inside `s.frame`, but keep words in HTML, because the checker cannot read a canvas. It also cannot see HTML text that sits on top of a canvas shape: look for that yourself. For WebGL, set `preserveDrawingBuffer: true`.
