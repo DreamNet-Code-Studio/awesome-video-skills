@@ -37,7 +37,7 @@ const texts = t => page.evaluate(async t => {
     const h = host(e); if (!groups.has(h)) groups.set(h, { l: 1e9, t: 1e9, r: -1e9, b: -1e9, text: '', n: 0, hit: 0, px: 1e9, big: 0 });
     const g = groups.get(h), cs = getComputedStyle(e), k = e.offsetHeight ? e.getBoundingClientRect().height / e.offsetHeight : 1;
     g.l = Math.min(g.l, q.left); g.t = Math.min(g.t, q.top); g.r = Math.max(g.r, q.right); g.b = Math.max(g.b, q.bottom); g.text += n.textContent; g.n++;
-    const px = parseFloat(cs.fontSize) * (k > 0 ? k : 1); g.px = Math.min(g.px, px); g.big = Math.max(g.big, px);
+    const px = parseFloat(cs.fontSize) * (k > 0 && Math.abs(k - 1) > .03 ? k : 1); g.px = Math.min(g.px, px); g.big = Math.max(g.big, px);
     // Is it really visible here, or behind something solid? (Hit testing respects clip-path.)
     const x = (Math.max(0, q.left) + Math.min(innerWidth, q.right)) / 2, y = (Math.max(0, q.top) + Math.min(innerHeight, q.bottom)) / 2;
     for (const top of document.elementsFromPoint(x, y)) {
@@ -97,8 +97,13 @@ for (const s of info.scenes) {
   res.forEach((c, i) => { const x = list[i], need = x.px >= short * .06 ? 3 : 4.5; if (c !== null && c < need) say(c < need * .7 ? 'FAIL' : 'WARN', 'contrast', t, `${x.tag} has ${c.toFixed(1)}:1 against its background; it needs ${need}:1`); });
 }
 
-// The same time must give the same picture, whichever way the playhead arrived.
-for (const s of info.scenes) { const t = s.start + s.dur * .4, grab = async from => { await page.evaluate(async ([f, t]) => { await window.__video.seek(f); await window.__video.seek(t); }, [from, t]); return (await page.screenshot({ type: 'png' })).toString('base64'); }; if (await grab(0) !== await grab(info.duration - .01)) say('FAIL', 'not-seekable', t, `#${s.name} depends on how the playhead got there: remove state, timers or Math.random()`); }
+// The same time must give the same picture, whichever way the playhead arrived. Canvas and blur can
+// differ by a shade between runs, so only a change that a viewer could see counts.
+async function differs(a, b) {
+  const A = await load(a), B = await load(b);
+  return page.evaluate(([A, B]) => { const p = window.__px[A].data, q = window.__px[B].data; let n = 0; for (let i = 0; i < p.length; i += 4) if (Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1]) + Math.abs(p[i + 2] - q[i + 2]) > 24) n++; window.__px = []; return n > 40; }, [A, B]);
+}
+for (const s of info.scenes) { const t = s.start + s.dur * .4, grab = async from => { await page.evaluate(async ([f, t]) => { await window.__video.seek(f); await window.__video.seek(t); }, [from, t]); return page.screenshot({ type: 'png' }); }; const one = await grab(0), two = await grab(info.duration - .01); if (!one.equals(two) && await differs(one, two)) say('FAIL', 'not-seekable', t, `#${s.name} depends on how the playhead got there: remove state, timers or Math.random()`); }
 
 // Seams, and what this script cannot see.
 info.scenes.forEach((s, i) => { const before = Math.max(0, ...info.scenes.slice(0, i).map(x => x.end)); if (i && s.start - before > .02) say('FAIL', 'gap', before, `nothing is on screen for ${(s.start - before).toFixed(2)}s before #${s.name}`); });
