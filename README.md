@@ -1,0 +1,153 @@
+<div align="center">
+
+<a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/latest"><img src="media/one-dot.webp" width="100%" alt="A yellow dot turns into shapes, a paper plane follows a curve, mountains go from noon to night, and words spin like a drum"></a>
+
+# Awesome Video Skills
+
+**Ask Claude for a video. Get a finished one.**
+
+A skill that teaches Claude to plan, draw, animate, voice, score and check a video.<br>Every frame above is code that Claude wrote. No After Effects, no stock clips, no video model.
+
+[![MIT licence](https://img.shields.io/badge/licence-MIT-0e1036)](LICENSE) [![Checks](https://github.com/awesome-video-skills/awesome-video-skills/actions/workflows/check.yml/badge.svg)](https://github.com/awesome-video-skills/awesome-video-skills/actions/workflows/check.yml) [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-2338e0)](https://agentskills.io)
+
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [हिन्दी](README.hi.md) · [नेपाली](README.ne.md)
+
+</div>
+
+## Install
+
+```bash
+npx skills add awesome-video-skills/awesome-video-skills
+```
+
+Or, inside Claude Code:
+
+```
+/plugin marketplace add awesome-video-skills/awesome-video-skills
+/plugin install awesome-video@awesome-video-skills
+```
+
+You need [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) and Chrome, Edge, Brave or Chromium. For narration, add [uv](https://docs.astral.sh/uv/). There is no account, no API key and no watermark.
+
+## Then just ask
+
+> Make a 30 second launch video for this repo. Look at the README and the app first.
+
+> Explain how QR codes survive damage, in a 40 second video with a voice.
+
+> Turn `sales.csv` into a vertical video about our best month.
+
+> Cut `interview.mov` down to the best 45 seconds, warm it up a bit and add captions.
+
+## Films
+
+<!-- films -->
+<table>
+<tr>
+<td width="50%"><a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/broken-tiles.mp4"><img src="media/broken-tiles.webp" width="100%" alt="A wrecking ball smashes a QR code made of tiles, and a scanner still reads it"></a><br><b>Broken tiles</b> · 0:37 · <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/broken-tiles.mp4">▶ MP4</a> · <a href="examples/broken-tiles">&lt;/&gt;</a></td>
+<td width="50%"><a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/self-portrait.mp4"><img src="media/self-portrait.webp" width="100%" alt="Huge green letters on pink say: Nobody edited this video"></a><br><b>Self-portrait</b> · 0:34 · <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/self-portrait.mp4">▶ MP4</a> · <a href="examples/self-portrait">&lt;/&gt;</a></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/sky-pinball.mp4"><img src="media/sky-with.webp" width="62%" alt="The sky drawn as a pinball machine, where blue light bounces between air molecules"></a><br><b>Sky pinball</b> · 0:22 · <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/sky-pinball.mp4">▶ MP4</a> · <a href="examples/sky-pinball">&lt;/&gt;</a></td>
+<td align="center"><a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/one-dot.mp4"><img src="media/one-dot.webp" width="100%" alt="A dot becomes shapes, a path, mountains and type"></a><br><b>One dot</b> · 0:30 · <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/one-dot.mp4">▶ MP4</a> · <a href="examples/one-dot">&lt;/&gt;</a></td>
+</tr>
+</table>
+<!-- /films -->
+
+*Broken tiles* and *Sky pinball* were each made from one short prompt, by a Claude that had never seen this project and had only the skill. The code in *Broken tiles* is real: smash and all, [ZXing](https://github.com/zxing-cpp/zxing-cpp) reads it straight from the video. Try your phone.
+
+### Is it better than plain Claude?
+
+See for yourself. Same model, same computer, same prompt: *"make me a 20-ish second vertical video for tiktok that explains why the sky is blue, with a voiceover. make it look really good"*
+
+| With the skill | Without it |
+|:---:|:---:|
+| <img src="media/sky-with.webp" width="260" alt="Flat, bold pinball artwork"> | <img src="media/sky-without.webp" width="260" alt="Glowing waves and a view from space"> |
+| It chose a pinball machine | It chose space and glowing waves |
+
+Claude can already make a good video by itself, and this is one run of each, not a benchmark. What the skill adds is a point of view, and a process that you can repeat, edit and check.
+
+## What Claude can do with it
+
+| | |
+|---|---|
+| **Motion design** | Shape morphs, motion paths, masks, springs, type that changes width, 3D, shutter motion blur |
+| **Camera** | Pushes, pans, and parallax over as many layers as you like |
+| **Editing** | Real footage with exact frames, speed ramps, reframing, J and L cuts |
+| **Colour** | Lift, gamma and gain, film grain, scenes that move from noon to night |
+| **Voice** | Natural narration that runs on your computer, with word timings for captions |
+| **Sound** | Music and effects made from the timeline, ducked under the voice, mixed to -14 LUFS |
+| **Formats** | Wide, vertical and square, up to 4K |
+
+## Why the results look different
+
+**It decides before it draws.** The skill makes Claude write one sentence that the video must say, choose a visual world from the subject, and list the clichés it will not use. Purple gradients are on that list.
+
+**The voice sets the timing.** Narration is made first, so pictures land on words and not near them.
+
+**Sound comes from the picture.** Each landing on the timeline leaves a mark, and the soundtrack is built from those marks.
+
+**It checks its own work.** `check.mjs` opens the film and measures it: text that is too small, words that collide, colours that you cannot read, lines that leave before you finish them, frozen moments, and bad loudness. Then Claude looks at a contact sheet and fixes what the numbers cannot see.
+
+```
+FAIL  0:01.0  overlap       #hook "frame 0030 of 1029" collides with #hook "this video."
+FAIL  0:32.3  contrast      #end "Free. MIT licence." has 3.0:1 against its background; it needs 4.5:1
+FAIL  0:10.6  small-text    #cutroom "script" is 26px; the minimum at this size is 28px
+```
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Brief] --> B[Script and voice] --> C[Still frames] --> D[Motion] --> E[Sound] --> F[Check]
+  F -- fix --> C
+  F --> G[MP4]
+```
+
+A film is one web page whose picture depends only on the time. [`stage.js`](skills/awesome-video/assets/stage.js) is the timeline, a single file with no dependencies. The renderer photographs each frame, so a slow computer gives the same film as a fast one.
+
+```js
+v.scene('hook', { dur: 2.4 }, s => {
+  s.tween('h1', { fontStretch: ['62%', '125%'], y: [340, 0] }, { dur: .7, ease: 'outExpo', stagger: .07 });
+  s.sfx('thud', .12);
+});
+```
+
+You can use it without Claude too:
+
+```bash
+git clone https://github.com/awesome-video-skills/awesome-video-skills && cd awesome-video-skills
+node skills/awesome-video/scripts/new.mjs my-video --format vertical
+node skills/awesome-video/scripts/render.mjs my-video --draft
+```
+
+<details>
+<summary><b>What is in the box</b></summary>
+
+```
+skills/awesome-video/
+├── SKILL.md            the method, in under 100 lines
+├── references/         story, look, motion, engine, sound, formats, footage, review
+├── scripts/            new, voice, render, sound, footage, check, preview
+└── assets/             stage.js, three open fonts, the starting template
+examples/               full source of the films on this page
+```
+
+</details>
+
+## Honest limits
+
+- It draws and edits. It does not generate photorealistic people or places; for those, bring footage or use a video model, then edit the clips here.
+- Claude can measure the sound but cannot hear it. Listen once before you post.
+- The built-in music is simple. A licensed track will lift a serious launch, and the skill can mix it in.
+- Voices are best in English. Other languages work, with less even quality.
+
+## Other good tools
+
+If this is not what you need, look at [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML video with a large catalogue), [Remotion](https://github.com/remotion-dev/remotion) (video in React; companies may need a licence), [Motion Canvas](https://github.com/motion-canvas/motion-canvas) (animation in TypeScript) and [Manim](https://github.com/ManimCommunity/manim) (mathematics). We studied them, and HyperFrames' public writing on craft shaped several numbers in our references. All text and code here is our own.
+
+## Contribute
+
+Films, fixes, translations and better advice are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Made something? Put it in [Discussions](https://github.com/awesome-video-skills/awesome-video-skills/discussions).
+
+Code is [MIT](LICENSE). Bundled fonts use the SIL Open Font License; see [NOTICES](skills/awesome-video/assets/NOTICES.md). This is an independent project and is not affiliated with Anthropic.
