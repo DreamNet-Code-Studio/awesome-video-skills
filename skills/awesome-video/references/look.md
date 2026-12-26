@@ -57,7 +57,7 @@ You may add another open font to `fonts/`, with its licence. One family used acr
 
 ## Texture and light
 
-- `v.grain(.1)` to `.18` softens flat vector art. Above that it looks like an effect.
+- `v.grain(.1)` to `.18` softens gradients and hides banding. It also makes the file several times larger, so leave it off flat art and social exports.
 - `v.grade({...})` shifts the whole film like colour wheels; see [footage.md](footage.md).
 - Shadows need a direction, and the same one in every scene. Soft grey shadows under cards are a web habit.
 

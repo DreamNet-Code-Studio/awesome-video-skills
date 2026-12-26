@@ -28,13 +28,13 @@ Open the page through any local web server to preview it: space plays, arrow key
 | Option | Meaning |
 |---|---|
 | `dur` | Seconds. Required |
-| `start` | Absolute start, for timing to a voice |
+| `start` | Absolute start, for timing to a voice. It wins over `overlap` |
 | `overlap` | Seconds shared with the scene before, needed for a transition |
 | `in` | `'fade'` or `{type, dir, dur, ease}`. Types: `push cover wipe iris zoom fade`. `iris` takes `x`, `y` in percent |
 | `z` | Stacking order; later scenes are on top by default |
 | `intent` | One line on why this scene exists |
 
-A `push` or `zoom` also moves the previous scene, so that scene must last through the overlap.
+The scene before stays on screen until the transition has covered it. With `start`, give the length in `in`: `{type: 'wipe', dur: .45}`.
 
 ## Inside a scene
 
@@ -68,8 +68,8 @@ Every `at` is in seconds from the start of the scene. Calls chain.
 
 ## Whole-film tools
 
-- `v.captions(VOICE)` adds captions with the spoken word marked. Style `.captions` in CSS.
-- `v.grain(.14)` adds film grain. `v.grade({lift, gamma, gain, saturation}, selector?)` grades all or part.
+- `v.captions(VOICE)` adds captions. Words get the class `on` once spoken and `now` while spoken; set `--caption-on` and `--caption-now`. Skip lines that are already on screen: `v.captions(VOICE.filter(l => l.id !== 'hook'))`.
+- `v.grain(.14)` adds film grain, which makes files several times larger. `v.grade({lift, gamma, gain, saturation}, selector?)` grades all or part.
 - `v.sfx(kind, seconds, options)` marks a sound in film time.
 
 ## Timing to a voice
@@ -98,7 +98,8 @@ v.scene('page', { start: at('page') - .3, dur: at('end') - at('page') }, s => {
 | `render.mjs DIR --blur 4` | Final, with motion blur |
 | `render.mjs DIR --scale 2` | 4K from a 1080p page |
 | `render.mjs DIR --timeline` | Scene times and cues only, for `sound.mjs` |
-| `check.mjs DIR` | Faults and `build/sheet.png` |
+| `render.mjs DIR --workers 2` | Fewer browser pages, for 8 GB machines |
+| `check.mjs DIR` | Faults and `build/sheet.png`; with a rendered file, also `build/strip.png` |
 
 ## Pitfalls
 
@@ -107,4 +108,4 @@ v.scene('page', { start: at('page') - .3, dur: at('end') - at('page') }, s => {
 - **State in `s.frame`:** compute from `t` alone. `count++` will differ when the renderer splits the film between workers.
 - **Clipped letters:** `inset(0% ...)` cuts descenders. Use `-10%` at the top and bottom.
 - **Blur is slow** on large areas, and so are SVG filters. Prefer a picture that is already blurred.
-- **Canvas and WebGL:** draw inside `s.frame`. For WebGL, set `preserveDrawingBuffer: true`.
+- **Canvas and WebGL:** draw inside `s.frame`, but keep words in HTML, because the checker cannot read a canvas. For WebGL, set `preserveDrawingBuffer: true`.

@@ -21,7 +21,7 @@ Do not crop the wide film. Lay it out again: stack things that were side by side
 
 ## Captions
 
-`v.captions(VOICE, { max: 5 })` shows short groups and marks the spoken word.
+`v.captions(VOICE, { max: 5 })` shows short groups and colours each word as it is spoken. Leave out lines that are on screen already with `VOICE.filter(...)`.
 
 - Wide: two lines at most, about 42 characters a line. Vertical: 2 to 5 words at 60 to 80 px, near the lower middle.
 - Captions never cover the subject. Move them for that scene, or move the subject.

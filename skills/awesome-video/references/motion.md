@@ -62,7 +62,9 @@ Set `perspective: 1400px` on the scene and `transform-style: preserve-3d` on wha
 
 ## Motion blur
 
-`render.mjs --blur 4` averages four moments inside each frame, as a camera shutter does. Fast moves become smooth instead of stepping. Use 8 for very fast travel. It multiplies render time, so leave it off for drafts.
+`render.mjs --blur 4` averages four moments inside each frame, as a camera shutter does. Fast moves become smooth instead of stepping. It multiplies render time, so leave it off for drafts.
+
+If an object travels further between two samples than its own outline is wide, you see separate ghosts. Test the fastest second before the full render, `--from 3 --to 4 --blur 4`, and use 8 or slow the move if it breaks up.
 
 ## Recipes
 

@@ -50,7 +50,7 @@ The synthesised bed is simple on purpose. It suits graphic work. For a film that
 ## Voice
 
 - `voice.py` uses Kokoro-82M: Apache-2.0, offline, and free to publish. American voices start with `af_` or `am_`, and British with `bf_` or `bm_`. `af_heart`, `af_bella`, `am_michael` and `bf_emma` are good first choices. Spanish, French, Hindi, Italian, Japanese, Portuguese and Chinese voices exist, with less even quality; ask a native speaker to listen.
-- Aim for 140 to 165 words a minute. Short lines read faster than long ones, so set `"speed": 0.95` on lines that feel rushed.
+- Aim for 140 to 165 words a minute. Short lines read faster than long ones, so give a rushed line its own `"speed"`, around 0.8. `voice.py` prints the pace and warns.
 - A user's own recording is better than any model. Put WAV files in `build/voice/`, and write `build/voice.json` in the same form.
 - Do not publish audio from the macOS `say` command. Apple licenses its system voices for personal, non-commercial use.
 
