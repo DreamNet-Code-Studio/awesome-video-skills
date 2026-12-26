@@ -25,6 +25,7 @@ Set `SKILL` to the folder that holds this file. Work in the user's folder, never
 6. **Sound.** `render.mjs --timeline`, then `sound.mjs`. Read [references/sound.md](references/sound.md).
 7. **Watch a draft.** `render.mjs --draft`, then `check.mjs --video build/draft.mp4`. Look at `build/sheet.png` and `build/strip.png`, and take stills around each transition (`render.mjs --still 3.1,3.2,3.3`).
 8. **Fix and repeat** until there are no FAILs and you have answered every WARN. Expect two or three rounds.
+   Then **check the claims.** The checker measures the layout, not the truth. List every fact the film states or shows, and test each one: recompute the numbers, run the code, scan the codes on frames from the rendered file. See [references/review.md](references/review.md).
 9. **Final.** `render.mjs --blur 4`, then `check.mjs` once more on the final file. Allow 2 to 6 minutes for 30 seconds of film, so run it in the background.
 
 Tell the user where the file is, how long it is, and anything you could not verify. You cannot hear the mix, so say so and ask them to listen once.

@@ -30,6 +30,17 @@ Open `build/sheet.png` and answer in words, not with "looks good":
 
 Then step through each transition at 0.1 s intervals. Most ugly frames live there: half-covered words, empty backgrounds, objects that jump.
 
+## Pass 3: is it true?
+
+A film can pass every check above and still say something false. List each claim it makes, in words, numbers or pictures, and test it on frames taken from the **rendered file**, not from the page:
+
+- **Numbers:** recompute them from the source.
+- **Code and commands on screen:** run them.
+- **QR codes and barcodes:** decode them at several sizes, with more than one decoder. If the film says a code is broken, prove that it does not decode.
+- **Simplified drawings:** say on screen that they are simplified.
+
+What you cannot test goes in your message to the user.
+
 ## When it is correct but flat
 
 Try these in order, one at a time:
