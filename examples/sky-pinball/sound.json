@@ -1,0 +1,2 @@
+{ "bpm": 116, "key": "D", "mode": "major", "chords": ["I", "vi", "IV", "V"], "offset": 0.12, "fadeOut": 1.2,
+  "sections": [ {"at":0,"layers":["bass","hat","kick"]}, {"at":2.3,"layers":["pad","hat"]}, {"at":5.4,"layers":["pad","bass","hat"]}, {"at":8.4,"layers":["bass","kick","hat"]}, {"at":11.5,"layers":["pad"]}, {"at":12.8,"layers":["pad","bass","kick","clap","hat"]}, {"at":15.6,"layers":["pad","arp"]}, {"at":19.6,"layers":["pad","bass","kick","hat","arp"]} ] }

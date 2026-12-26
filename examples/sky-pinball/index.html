@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The sky is a pinball machine</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --sky: #176bd8; --sun: #ffc21c; --red: #e5302a; --cream: #fff3da; --ink: #131b45;
+          --caption-bg: var(--ink); --caption-ink: var(--cream); --caption-on: var(--sun); }
+  #stage { background: var(--sky); color: var(--cream); }
+  canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  h1 { position: absolute; left: 84px; width: 900px; font-weight: 900; font-stretch: 62%; line-height: .86; letter-spacing: -.015em; text-wrap: nowrap !important; text-transform: uppercase; }
+  h1 span { display: block; transform-origin: 40% 60%; }
+  .note { position: absolute; left: 270px; width: 540px; top: 474px; padding: 6px 0 10px; background: var(--ink); text-align: center; font-weight: 700; font-size: 42px; }
+  .captions { left: 60px; right: 60px; top: 300px; bottom: auto; font: 850 74px/1.1 Archivo, sans-serif; font-stretch: 80%; letter-spacing: -.01em; }
+  .captions p { padding: 18px 34px 24px; border: 7px solid var(--cream); border-radius: 26px; }
+</style>
+
+<div id="stage">
+  <section id="hook"><canvas></canvas><h1 style="top:300px"><span style="font-size:228px">The sky is</span><span style="font-size:236px" class="hit">a pinball</span><span style="font-size:252px">machine</span></h1></section>
+  <section id="white"><canvas></canvas></section>
+  <section id="air"><canvas></canvas><p class="note">450 nm blue vs 700 nm red</p></section>
+  <section id="eye"><canvas></canvas></section>
+  <section id="sunset"><canvas></canvas><h1 style="top:300px"><span style="font-size:270px">Red is</span><span style="font-size:270px">what’s</span><span style="font-size:270px">left</span></h1></section>
+</div>
+
+<script src="stage.js"></script>
+<script src="build/voice.js"></script>
+<script src="film.js"></script>
+</html>

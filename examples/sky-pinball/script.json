@@ -1,0 +1,12 @@
+{ "voice": "af_heart", "speed": 0.88, "lead": 0.2, "gap": 0.35,
+  "lines": [
+    { "id": "hook",   "text": "The sky is a pinball machine.", "gap": 0.55 },
+    { "id": "white",  "text": "White sunlight is really every color at once.", "gap": 0.5 },
+    { "id": "red",    "text": "Red rolls almost straight through the air.", "gap": 0.6 },
+    { "id": "blue",   "text": "Blue bounces.", "gap": 0.3 },
+    { "id": "six",    "text": "About six times more than red.", "gap": 1.5 },
+    { "id": "eye",    "text": "So blue hits your eyes from everywhere.", "gap": 0.7 },
+    { "id": "sunset", "text": "At sunset, there's more air,", "gap": 0.2 },
+    { "id": "away",   "text": "so the blue bounces away.", "gap": 0.45 },
+    { "id": "left",   "text": "Red is what's left." }
+  ] }
