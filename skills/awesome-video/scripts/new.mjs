@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Start a project:  node new.mjs my-video [--format wide|vertical|square]
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -17,6 +17,7 @@ if (existsSync(dir) && readdirSync(dir).length) die(`${dir} is not empty.`);
 mkdirSync(dir, { recursive: true });
 cpSync(join(assets, 'stage.js'), join(dir, 'stage.js')); cpSync(join(assets, 'fonts'), join(dir, 'fonts'), { recursive: true });
 for (const f of readdirSync(join(assets, 'template'))) writeFileSync(join(dir, f), readFileSync(join(assets, 'template', f), 'utf8').replaceAll('__W__', size[0]).replaceAll('__H__', size[1]));
+if (size[1] > size[0]) appendFileSync(join(dir, 'base.css'), "\n/* Vertical: larger captions, above the app's buttons. */\n.captions { left: 10%; right: 16%; bottom: 36%; font-size: 68px; }\n");
 writeFileSync(join(dir, '.gitignore'), 'node_modules/\nbuild/\n');
 writeFileSync(join(dir, 'package.json'), JSON.stringify({ private: true, type: 'module', dependencies: { 'playwright-core': '^1.55.0' } }, null, 2) + '\n');
 if (!a['no-install']) run('npm', ['install', '--no-audit', '--no-fund', '--silent'], { cwd: dir, shell: process.platform === 'win32' });
