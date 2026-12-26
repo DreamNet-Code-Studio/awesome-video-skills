@@ -44,6 +44,9 @@ You need [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) and Chrome
 <!-- films -->
 <table>
 <tr>
+<td colspan="2"><a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/solar-shadow.mp4"><img src="media/solar-shadow.webp" width="100%" alt="A solar panel at dawn casts a long shadow. The shadow is the price of one watt, and it shrinks as the years pass"></a><br><b>Solar shadow</b> · 0:30 · <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/solar-shadow.mp4">▶ MP4</a> · <a href="examples/solar-shadow">&lt;/&gt;</a></td>
+</tr>
+<tr>
 <td width="50%"><a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/broken-tiles.mp4"><img src="media/broken-tiles.webp" width="100%" alt="A wrecking ball smashes a QR code made of tiles, and a scanner still reads it"></a><br><b>Broken tiles</b> · 0:37 · <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/broken-tiles.mp4">▶ MP4</a> · <a href="examples/broken-tiles">&lt;/&gt;</a></td>
 <td width="50%"><a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/self-portrait.mp4"><img src="media/self-portrait.webp" width="100%" alt="Huge green letters on pink say: Nobody edited this video"></a><br><b>Self-portrait</b> · 0:34 · <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.0.0/self-portrait.mp4">▶ MP4</a> · <a href="examples/self-portrait">&lt;/&gt;</a></td>
 </tr>
@@ -54,7 +57,7 @@ You need [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) and Chrome
 </table>
 <!-- /films -->
 
-*Broken tiles* and *Sky pinball* were each made from one short prompt, by a Claude that had never seen this project and had only the skill. The code in *Broken tiles* is real: smash and all, [ZXing](https://github.com/zxing-cpp/zxing-cpp) reads it straight from the video. Try your phone.
+*Solar shadow*, *Broken tiles* and *Sky pinball* were each made from one short prompt, by a Claude that had never seen this project and had only the skill. In *Solar shadow* the length of the shadow is the price of one watt, to scale, from [Our World in Data](https://ourworldindata.org/grapher/solar-pv-prices) (CC BY 4.0). The code in *Broken tiles* is real: smash and all, [ZXing](https://github.com/zxing-cpp/zxing-cpp) reads it straight from the video. Try your phone.
 
 ### Is it better than plain Claude?
 
