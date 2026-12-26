@@ -204,6 +204,8 @@
     function enter(api, el, tr, d, o) {
       const t = { at: 0, dur: tr.dur || d, ease: tr.ease || 'inOutQuart' }, W = o.width, H = o.height;
       const prev = scenes[scenes.length - 2];
+      // Keep the scene before alive until it is covered, or the transition reveals an empty stage.
+      if (prev && prev.end < api.start + t.dur && prev.end > api.start - .1) prev.end = api.start + t.dur;
       const kinds = {
         fade: () => api.tween(el, { opacity: [0, 1] }, Object.assign(t, { ease: 'inOutSine' })),
         push: () => { const v = { left: ['x', W], right: ['x', -W], up: ['y', H], down: ['y', -H] }[tr.dir || 'left']; api.tween(el, { [v[0]]: [v[1], 0] }, t); if (prev) add(prev.el, v[0], { t0: api.start, d: t.dur, a: 0, b: -v[1], ease: easing(t.ease) }); },
@@ -234,7 +236,7 @@
       frames.push({ fn: t => {
         const i = lines.findIndex(l => t >= l.start - .04 && t < l.until);
         if (i !== shown) { shown = i; box.textContent = ''; if (i >= 0) { const p = document.createElement('p'); lines[i].words.forEach((w, k) => { if (k) p.append(' '); const s = document.createElement('span'); s.textContent = w.w; p.append(s); }); box.append(p); } }
-        if (i >= 0) Array.from(box.querySelectorAll('span')).forEach((s, k) => s.classList.toggle('on', t >= lines[i].words[k].start - .04));
+        if (i >= 0) Array.from(box.querySelectorAll('span')).forEach((s, k) => { const w = lines[i].words, a = t >= w[k].start - .04; s.classList.toggle('on', a); s.classList.toggle('now', a && (k === w.length - 1 || t < w[k + 1].start - .04)); });
       } });
     }
     // Colour grade, like lift / gamma / gain wheels. Each is a number or [r, g, b], neutral 0 / 1 / 1.
