@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Look for the faults that viewers notice, in the page and in the finished file.
 //   node check.mjs [project] [--video build/video.mp4] [--step 0.2] [--lufs -14] [--json]
-// Writes build/sheet.png (three frames per scene, labelled) and build/check.json.
+// Writes build/sheet.png (three frames per scene, labelled), build/strip.png (four frames a second,
+// when there is a rendered file) and build/check.json.
 // Exit code 1 means at least one FAIL. A WARN is a question for your eyes, not a verdict.
 // Mark intentional exceptions in the HTML: data-allow="small safe overlap contrast read", or data-decor for texture.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -99,6 +100,10 @@ for (const s of info.scenes) {
 // The same time must give the same picture, whichever way the playhead arrived.
 for (const s of info.scenes) { const t = s.start + s.dur * .4, grab = async from => { await page.evaluate(async ([f, t]) => { await window.__video.seek(f); await window.__video.seek(t); }, [from, t]); return (await page.screenshot({ type: 'png' })).toString('base64'); }; if (await grab(0) !== await grab(info.duration - .01)) say('FAIL', 'not-seekable', t, `#${s.name} depends on how the playhead got there: remove state, timers or Math.random()`); }
 
+// Seams, and what this script cannot see.
+info.scenes.forEach((s, i) => { const before = Math.max(0, ...info.scenes.slice(0, i).map(x => x.end)); if (i && s.start - before > .02) say('FAIL', 'gap', before, `nothing is on screen for ${(s.start - before).toFixed(2)}s before #${s.name}`); });
+if (await page.evaluate(() => !!document.querySelector('#stage canvas'))) say('WARN', 'canvas', null, 'text and shapes drawn on a canvas are invisible to these checks; look at them yourself');
+
 // Shape of the edit.
 const cuts = info.scenes.map(s => s.dur), mean = cuts.reduce((x, y) => x + y, 0) / cuts.length;
 if (cuts.length > 3 && Math.sqrt(cuts.reduce((x, y) => x + (y - mean) ** 2, 0) / cuts.length) / mean < .12) say('WARN', 'even-pacing', null, `all scenes last about ${mean.toFixed(1)}s; vary them so that the edit has a rhythm`);
@@ -113,6 +118,9 @@ const file = resolve(dir, a.video || 'build/video.mp4'); let media = null;
 if (existsSync(file)) {
   const p = JSON.parse(run('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file]).stdout), v = p.streams.find(s => s.codec_type === 'video'), au = p.streams.find(s => s.codec_type === 'audio');
   media = { size: `${v.width}x${v.height}`, fps: v.r_frame_rate, codec: v.codec_name, pix: v.pix_fmt, duration: +p.format.duration, megabytes: +(p.format.size / 1e6).toFixed(1) };
+  // Four frames a second from the real file: this is where bad transitions show.
+  const cols = tall ? 16 : 10, rows = Math.ceil(media.duration * 4 / cols);
+  run('ffmpeg', ['-y', '-loglevel', 'error', '-i', file, '-vf', `fps=4,scale=${tall ? 120 : 200}:-2,tile=${cols}x${rows}:padding=3`, '-frames:v', '1', join(build, 'strip.png')]);
   if (v.pix_fmt !== 'yuv420p') say('FAIL', 'pixel-format', null, `${v.pix_fmt} will not play everywhere; use yuv420p`);
   if (v.color_space !== 'bt709') say('WARN', 'colour-tags', null, 'the file is not tagged bt709, so colours may shift');
   if (Math.abs(media.duration - info.duration) > .15) say('FAIL', 'stale-render', null, `the file is ${media.duration.toFixed(2)}s but the timeline is ${info.duration.toFixed(2)}s; render again`);
@@ -132,5 +140,5 @@ const order = { FAIL: 0, WARN: 1 }; out.sort((x, y) => order[x.level] - order[y.
 const fails = out.filter(x => x.level === 'FAIL').length;
 writeFileSync(join(build, 'check.json'), JSON.stringify({ fails, warnings: out.length - fails, media, scenes: info.scenes.length, duration: info.duration, findings: out }, null, 1));
 if (a.json) console.log(readFileSync(join(build, 'check.json'), 'utf8'));
-else { out.forEach(x => console.log(`${x.level}  ${x.t === null ? '   -  ' : ts(x.t).padStart(6)}  ${x.rule.padEnd(13)} ${x.msg}`)); console.log(`\n${fails} failed, ${out.length - fails} to look at.${media ? '  ' + JSON.stringify(media) : '  No rendered file yet.'}\nNow open ${join(build, 'sheet.png')} and look at it.`); }
+else { out.forEach(x => console.log(`${x.level}  ${x.t === null ? '   -  ' : ts(x.t).padStart(6)}  ${x.rule.padEnd(13)} ${x.msg}`)); console.log(`\n${fails} failed, ${out.length - fails} to look at.${media ? '  ' + JSON.stringify(media) : '  No rendered file yet.'}\nNow open ${join(build, 'sheet.png')}${media ? ' and strip.png' : ''} and look.`); }
 process.exit(fails ? 1 : 0);
