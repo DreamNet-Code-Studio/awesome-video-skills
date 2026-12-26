@@ -1,0 +1,80 @@
+{
+ "bpm": 104,
+ "key": "D",
+ "mode": "major",
+ "chords": [
+  "I",
+  "vi",
+  "IV",
+  "V"
+ ],
+ "offset": 0.42,
+ "sfxGain": 2,
+ "musicGain": 2,
+ "sections": [
+  {
+   "at": 0,
+   "layers": []
+  },
+  {
+   "at": 0.4,
+   "layers": [
+    "pad",
+    "bass",
+    "hat"
+   ]
+  },
+  {
+   "at": 5.27,
+   "layers": [
+    "pad",
+    "bass",
+    "hat",
+    "arp"
+   ]
+  },
+  {
+   "at": 13.36,
+   "layers": [
+    "pad",
+    "arp"
+   ]
+  },
+  {
+   "at": 21.6,
+   "layers": [
+    "pad",
+    "bass",
+    "arp",
+    "kick"
+   ]
+  },
+  {
+   "at": 25.69,
+   "layers": [
+    "bass",
+    "hat"
+   ]
+  },
+  {
+   "at": 27.06,
+   "layers": []
+  },
+  {
+   "at": 29.3,
+   "layers": [
+    "bass"
+   ]
+  },
+  {
+   "at": 30.93,
+   "layers": [
+    "pad",
+    "bass",
+    "kick",
+    "hat",
+    "arp"
+   ]
+  }
+ ]
+}

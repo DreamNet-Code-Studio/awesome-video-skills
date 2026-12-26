@@ -1,0 +1,53 @@
+{
+ "voice": "af_heart",
+ "speed": 0.86,
+ "lead": 1.3,
+ "gap": 0.4,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This code just lost eight blocks. It still scans.",
+   "gap": 1.2
+  },
+  {
+   "id": "nine",
+   "text": "Nine blocks held the message, and we broke eight of those.",
+   "gap": 0.3
+  },
+  {
+   "id": "spare",
+   "text": "But seventeen more are spares, worked out from the nine.",
+   "gap": 0.8
+  },
+  {
+   "id": "curve",
+   "text": "They aren't copies. All twenty-six were made to fit one curve.",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong",
+   "text": "Eight are now wrong. The rest still show where the curve goes,",
+   "gap": 0.35
+  },
+  {
+   "id": "back",
+   "text": "so the scanner puts them back.",
+   "gap": 2.3
+  },
+  {
+   "id": "limit",
+   "text": "But this code can only fix eight.",
+   "gap": 0.35
+  },
+  {
+   "id": "ninth",
+   "text": "Break a ninth, and it can't be read.",
+   "gap": 1.95
+  },
+  {
+   "id": "try",
+   "text": "Here it is with eight gone. Try it.",
+   "gap": 1
+  }
+ ]
+}
