@@ -308,7 +308,7 @@
         window.__video = v;
         v.loaded = document.fonts.ready
           .then(() => Promise.all(Array.from(document.fonts).map(f => f.load().catch(() => { throw new Error('Font failed to load: ' + f.family); }))))
-          .then(() => Promise.all(Array.from(document.images).map(i => i.decode().catch(() => { throw new Error('Image failed to load: ' + i.src); }))))
+          .then(() => Promise.all(Array.from(document.images).filter(i => i.getAttribute('src')).map(i => i.decode().catch(() => { throw new Error('Image failed to load: ' + i.src); }))))
           .then(() => { seek(0); if (!/[?&]render/.test(location.search)) player(v, root); return true; });
         v.loaded.catch(e => console.error(e.message));
         return v;
