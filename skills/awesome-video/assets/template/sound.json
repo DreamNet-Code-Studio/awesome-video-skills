@@ -4,6 +4,7 @@
   "mode": "minor",
   "chords": ["i", "VI", "III", "VII"],
   "sections": [
-    { "at": 0, "layers": ["pad", "bass", "hat"] }
+    { "at": 0, "layers": ["pad"] },
+    { "at": 4, "layers": ["pad", "bass", "hat"] }
   ]
 }
