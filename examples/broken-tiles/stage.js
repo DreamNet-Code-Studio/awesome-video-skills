@@ -79,10 +79,13 @@
 
   // ---------- video ----------
   function video(opts) {
-    opts = Object.assign({ width: 1920, height: 1080, fps: 30, background: '#000' }, opts);
+    opts = Object.assign({ width: 1920, height: 1080, fps: 30 }, opts);
     const root = document.querySelector(opts.root || '#stage');
     if (!root) throw new Error('Add <div id="stage"> to the page.');
-    Object.assign(root.style, { position: 'relative', width: opts.width + 'px', height: opts.height + 'px', overflow: 'hidden', background: opts.background });
+    Object.assign(root.style, { position: 'relative', width: opts.width + 'px', height: opts.height + 'px', overflow: 'hidden' });
+    // A colour set in CSS counts; without either, the stage is black.
+    if (opts.background) root.style.background = opts.background;
+    else if (getComputedStyle(root).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(root).backgroundImage === 'none') root.style.background = '#000';
     const scenes = [], cues = [], tracks = new Map(), frames = [], lines = [], waits = [];
     let cursor = 0, now = 0, total = 0;
 
@@ -178,11 +181,11 @@
           return api.frame(lt => { const p = f(clamp((lt - t.at) / t.dur, 0, 1)); e.setAttribute('d', p <= 0 ? ds[0] : p >= 1 ? ds[1] : 'M' + pts[0].map((a, i) => lerp(a[0], pts[1][i][0], p).toFixed(2) + ' ' + lerp(a[1], pts[1][i][1], p).toFixed(2)).join('L') + 'Z'); });
         },
         // along('.dot', '#route', {at, dur, turn:true}) moves an element down an SVG path.
-        // The element should sit at the path's origin (left:0; top:0 of the same box).
+        // Put the element at the top left corner of the <svg>; the viewBox scale is applied for you.
         along(target, path, t) {
           t = Object.assign({ at: 0, dur: 1.2, ease: 'inOutCubic', turn: false, x: 0, y: 0 }, t);
           const e = pick(el, target)[0], p = pick(el, path)[0], L = p.getTotalLength(), f = easing(t.ease);
-          return api.frame(lt => { const d = f(clamp((lt - t.at) / t.dur, 0, 1)) * L, a = p.getPointAtLength(d), b = p.getPointAtLength(Math.min(L, d + 1)), c = p.getPointAtLength(Math.max(0, d - 1)); e.style.transform = 'translate(' + (a.x + t.x) + 'px,' + (a.y + t.y) + 'px) translate(-50%,-50%)' + (t.turn ? ' rotate(' + Math.atan2(b.y - c.y, b.x - c.x) * 180 / PI + 'deg)' : ''); });
+          return api.frame(lt => { const m = e.ownerSVGElement ? null : p.getCTM(), at = x => { const q = p.getPointAtLength(clamp(x, 0, L)); return m ? q.matrixTransform(m) : q; }, d = f(clamp((lt - t.at) / t.dur, 0, 1)) * L, a = at(d), b = at(d + 1), c = at(d - 1); e.style.transform = 'translate(' + (a.x + t.x) + 'px,' + (a.y + t.y) + 'px) translate(-50%,-50%)' + (t.turn ? ' rotate(' + Math.atan2(b.y - c.y, b.x - c.x) * 180 / PI + 'deg)' : ''); });
         },
         // footage('img.clip', 'name', {at, in, speed}) plays frames made by footage.mjs.
         // speed may be a function of scene time that returns source seconds, for a speed ramp.
@@ -204,6 +207,8 @@
     function enter(api, el, tr, d, o) {
       const t = { at: 0, dur: tr.dur || d, ease: tr.ease || 'inOutQuart' }, W = o.width, H = o.height;
       const prev = scenes[scenes.length - 2];
+      // Keep the scene before alive until it is covered, or the transition reveals an empty stage.
+      if (prev && prev.end < api.start + t.dur && prev.end > api.start - .1) prev.end = api.start + t.dur;
       const kinds = {
         fade: () => api.tween(el, { opacity: [0, 1] }, Object.assign(t, { ease: 'inOutSine' })),
         push: () => { const v = { left: ['x', W], right: ['x', -W], up: ['y', H], down: ['y', -H] }[tr.dir || 'left']; api.tween(el, { [v[0]]: [v[1], 0] }, t); if (prev) add(prev.el, v[0], { t0: api.start, d: t.dur, a: 0, b: -v[1], ease: easing(t.ease) }); },
@@ -234,7 +239,7 @@
       frames.push({ fn: t => {
         const i = lines.findIndex(l => t >= l.start - .04 && t < l.until);
         if (i !== shown) { shown = i; box.textContent = ''; if (i >= 0) { const p = document.createElement('p'); lines[i].words.forEach((w, k) => { if (k) p.append(' '); const s = document.createElement('span'); s.textContent = w.w; p.append(s); }); box.append(p); } }
-        if (i >= 0) Array.from(box.querySelectorAll('span')).forEach((s, k) => s.classList.toggle('on', t >= lines[i].words[k].start - .04));
+        if (i >= 0) Array.from(box.querySelectorAll('span')).forEach((s, k) => { const w = lines[i].words, a = t >= w[k].start - .04; s.classList.toggle('on', a); s.classList.toggle('now', a && (k === w.length - 1 || t < w[k + 1].start - .04)); });
       } });
     }
     // Colour grade, like lift / gamma / gain wheels. Each is a number or [r, g, b], neutral 0 / 1 / 1.
@@ -295,6 +300,8 @@
     const v = {
       width: opts.width, height: opts.height, fps: opts.fps, scenes, cues, lines, scene, captions, grade, grain, seek,
       get duration() { return total; }, get time() { return now; },
+      // frame(fn): fn(filmSeconds) on every frame, for things that outlive one scene.
+      frame: fn => { frames.push({ fn }); },
       sfx: (kind, t, o) => { cues.push(Object.assign({ kind, t, gain: 1 }, o)); },
       // Call last. The renderer waits for this promise.
       ready() {

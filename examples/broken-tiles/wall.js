@@ -1,7 +1,7 @@
 // The tiled wall. draw(ctx, T) is a pure function of film time.
 (function () {
 const { M, W } = QR, S = 36, X0 = 180, Y0 = 144, n = 21, COLS = 54, ROWS = 31, K = 1.35;
-const C = { w: '#eef2ee', k: '#17338f', y: '#f6c433', p: '#ef8f6b', hole: '#a8432a', c: '#17338f', grout: '#e0e6e3', cgrout: '#24429f', red: '#b8321a' };
+const C = { w: '#eef2ee', k: '#17338f', y: '#f6c433', p: '#ef8f6b', hole: '#f7b496', c: '#17338f', grout: '#e0e6e3', cgrout: '#24429f', red: '#b8321a' };
 const cl = Stage.clamp, E = Stage.ease, mp = Stage.map;
 const cw = {}; W.forEach((b, i) => b.forEach(([r, c], j) => { cw[r * n + c] = [i, j]; }));
 const vary = (() => { const r = Stage.random('glaze'); return Array.from({ length: COLS * ROWS }, () => r()); })();
@@ -27,7 +27,7 @@ const white = off(g => {
   // Bare plaster behind the data tiles, with trowel strokes.
   g.save(); g.beginPath(); for (const k in cw) g.rect(X0 + (k % n) * S - .5, Y0 + Math.floor(k / n) * S - .5, S + 1, S + 1); g.clip();
   g.fillStyle = C.hole; g.fillRect(X0, Y0, n * S, n * S);
-  const R = Stage.random('trowel'); for (let q = 0; q < 420; q++) { g.strokeStyle = R() > .5 ? 'rgba(255,190,160,.09)' : 'rgba(70,15,5,.16)'; g.lineWidth = 2 + R() * 7; const x = X0 + R() * 756, y = Y0 + R() * 756, a = R() * 6.3, d = 30 + R() * 60; g.beginPath(); g.arc(x, y, d, a, a + 1 + R()); g.stroke(); }
+  const R = Stage.random('trowel'); for (let q = 0; q < 420; q++) { g.strokeStyle = R() > .5 ? 'rgba(255,235,220,.22)' : 'rgba(170,70,35,.09)'; g.lineWidth = 2 + R() * 7; const x = X0 + R() * 756, y = Y0 + R() * 756, a = R() * 6.3, d = 30 + R() * 60; g.beginPath(); g.arc(x, y, d, a, a + 1 + R()); g.stroke(); }
   g.restore();
 });
 const blue = off(g => { g.fillStyle = C.cgrout; g.fillRect(0, 0, COLS * S, ROWS * S); for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { g.fillStyle = C.c; g.fillRect(i * S + 1, j * S + 1, S - 2, S - 2); g.fillStyle = `rgba(255,255,255,${vary[j * COLS + i] * .035})`; g.fillRect(i * S + 1, j * S + 1, S - 2, S - 2); } });
@@ -92,11 +92,11 @@ function make(T) { // T: all the film times, taken from the voice
     // 3. Depth at the edge of a hole
     if (t < T.lift || t >= T.landed) for (const k in cw) {
       const r = Math.floor(k / n), c = k % n; if (still(cw[k][0])) continue; const x = X0 + c * S, y = Y0 + r * S, up = cw[(r - 1) * n + c], le = c > 0 && cw[r * n + c - 1];
-      const shade = (x0, y0, x1, y1) => { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, 'rgba(50,10,5,.6)'); q.addColorStop(1, 'rgba(50,10,5,0)'); g.fillStyle = q; g.fillRect(x - .5, y - .5, S + 1, S + 1); };
+      const shade = (x0, y0, x1, y1) => { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, 'rgba(150,55,25,.2)'); q.addColorStop(1, 'rgba(150,55,25,0)'); g.fillStyle = q; g.fillRect(x - .5, y - .5, S + 1, S + 1); };
       if (!up || still(up[0])) shade(x, y, x, y + 13); if (!le || still(le[0])) shade(x, y, x + 11, y);
     }
     // 4. Outlines of the nine message blocks
-    if (t >= T.outline && t < T.lift) { const fade = 1 - cl((t - T.lift + .3) / .3, 0, 1); for (let b = 0; b < 9; b++) { const a = cl((t - T.outline - b * .11) / .22, 0, 1); if (!a) continue; const rs = W[b].map(p => p[0]), cs = W[b].map(p => p[1]), x = X0 + Math.min(...cs) * S, y = Y0 + Math.min(...rs) * S, z = 1 + .5 * (1 - E('outCubic')(a)); g.save(); g.globalAlpha = a * fade; g.translate(x + S, y + 2 * S); g.scale(z, z); g.strokeStyle = b === NINTH ? C.red : C.p; g.lineWidth = 5; g.strokeRect(-S + 5, -2 * S + 5, 2 * S - 10, 4 * S - 10); if (b !== NINTH) { g.lineWidth = 6; g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(-15, -15); g.lineTo(15, 15); g.moveTo(15, -15); g.lineTo(-15, 15); g.stroke(); } g.restore(); } }
+    if (t >= T.outline && t < T.lift) { const fade = 1 - cl((t - T.lift + .3) / .3, 0, 1); for (let b = 0; b < 9; b++) { const a = cl((t - T.outline - b * .11) / .22, 0, 1); if (!a) continue; const rs = W[b].map(p => p[0]), cs = W[b].map(p => p[1]), x = X0 + Math.min(...cs) * S, y = Y0 + Math.min(...rs) * S, z = 1 + .5 * (1 - E('outCubic')(a)); g.save(); g.globalAlpha = a * fade; g.translate(x + S, y + 2 * S); g.scale(z, z); g.strokeStyle = C.red; g.lineWidth = 5; g.strokeRect(-S + 5, -2 * S + 5, 2 * S - 10, 4 * S - 10); if (b !== NINTH) { g.lineWidth = 6; g.beginPath(); g.moveTo(-15, -15); g.lineTo(15, 15); g.moveTo(15, -15); g.lineTo(-15, 15); g.stroke(); } g.restore(); } }
     // 5. The curve and its 26 blocks
     if (t >= T.lift && t < T.landed) {
       const dr = cl((t - T.curveOn) / 1.3, 0, 1) , un = cl((t - T.curveOff) / .5, 0, 1), a0 = E('inQuad')(un), a1 = E('inOutCubic')(dr);
