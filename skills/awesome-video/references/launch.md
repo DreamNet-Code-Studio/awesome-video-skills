@@ -58,7 +58,7 @@ Render at 60 fps (`fps: 60`) with `--blur 4`. Soft interface motion at 30 fps lo
 
 ## Type
 
-One family. Inter ships with the skill (`fonts/Inter.ttf`, weight 100 to 900): 560 to 640 for display, letter-spacing -0.035 to -0.055em, sentence case. Headlines 80 to 250 px. Another open typeface is fine if it suits the brand better; the brand's own font is best.
+One family. Inter ships with the skill (`fonts/Inter.ttf`, weight 100 to 900): 560 to 640 for display, letter-spacing -0.035 to -0.055em, sentence case. Headlines 80 to 250 px, taken from the film's own list of sizes ([look.md](look.md), "Fix the numbers"). Another open typeface is fine if it suits the brand better; the brand's own font is best.
 
 `s.rise(target, at, {by, y, blur, dur, stagger, out})` is the house move: words arrive out of focus from just below, one after another, and leave the same way in a third of the time. Use it for most text, so that the rest of the film can be surprising. Swap one word in a fixed sentence by giving each version its own `rise` with `out`.
 

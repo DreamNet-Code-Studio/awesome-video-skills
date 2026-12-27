@@ -36,7 +36,7 @@ Tell the user where the file is, how long it is, and anything you could not veri
 
 **Show the thing itself.** Use the real product screen, the real number, the real code, or the video's own timeline. When you do not have the real thing, ask for it or draw something specific. Never invent statistics, quotes, logos or customers. A placeholder must look like one, and you must list it for the user.
 
-**Choose the look from the subject.** Before you write CSS, name three visual worlds that belong to this subject, such as a transit map, a seed packet, a cricket scorecard or a wiring diagram, and pick the least expected one that still fits. Then write down 3 to 5 colours, one type family with range, and one repeated device. [references/look.md](references/look.md) shows how.
+**Choose the look from the subject.** Before you write CSS, name three visual worlds that belong to this subject, such as a transit map, a seed packet, a cricket scorecard or a wiring diagram, and pick the least expected one that still fits. Then choose one type family with range and one repeated device, and fix the numbers before you draw: 3 to 5 hex colours, about five text sizes and one spacing step, in `brief.md` and in `:root`. Adjectives drift between scenes; numbers do not. [references/look.md](references/look.md) shows how.
 
 **Match the kind of film.** Launch films want real interface, a moving camera, photographs with depth and calm type: follow [references/launch.md](references/launch.md). Explainers, data stories and brand pieces want a graphic world of their own. If the user shows a reference, study it frame by frame and copy its method, never its design.
 

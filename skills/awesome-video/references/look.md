@@ -1,6 +1,6 @@
 # Look: colour, type and composition
 
-Contents: finding a world, colour, type, composition, texture, charts and UI.
+Contents: finding a world, fixing the numbers, colour, type, composition, texture, charts and UI.
 
 ## Find a world
 
@@ -18,9 +18,29 @@ Write the choice as a rule that can be broken: "Everything sits on a 12-column s
 
 **One device, repeated.** Choose one thing that carries through the film, such as a frame counter, a dot, a strip of tape or a line that never leaves the screen. It makes separate scenes feel like one piece.
 
+## Fix the numbers
+
+"Calm and cinematic" means something new in every scene and every session. Numbers do not. When the look is chosen, and before the first frame, turn it into values, write them in `brief.md`, and copy them into `:root`:
+
+```css
+:root {
+  --color-field: #f3e9d8; --color-ink: #1b2a41; --color-stamp: #c8402f;
+  --type-1: 32px; --type-2: 48px; --type-3: 84px; --type-4: 150px; --type-5: 300px;
+  --step: 8px;
+}
+```
+
+- **Colours:** give each one a job. A tween may use `var(--color-ink)` or a tint of it directly. Lighter and darker tints come from opacity, `rgb(from var(--color-ink) r g b / .6)`, not from a new hex value.
+- **Text sizes:** about five, each at least 1.4 times the one before, in px. The smallest is 28 or more in a wide film and 36 in a vertical one; the block above is for a wide film, and `new.mjs` writes a set that suits the format. Two sizes that are nearly equal look like a mistake.
+- **Spacing:** gaps, padding and corner radii are multiples of `--step`. The position of a hero is a matter of composition and may be anything.
+- If you study a reference, measure it: sizes, gaps and colours taken from its frames, not adjectives.
+- For a second film for the same brand, start from the same numbers.
+
+`check.mjs` reads every `--type-*` and `--color-*` in `:root` and warns (`off-scale`, `off-palette`) about text sizes, text colours and solid areas that are not on the list. When a new value is right, add it to the list if it will be used again; otherwise mark the element `data-allow="size"` or `data-allow="colour"`. An invented product inside the film has its own brand, so mark its container. Spacing is not checked. Camera moves, timing and photographs are chosen by eye, scene by scene; do not turn them into constants.
+
 ## Colour
 
-- Three to five colours: two fields, one ink, one or two accents. Write them as CSS variables.
+- Three to five colours: two fields, one ink, one or two accents. Write them as `--color-*` in `:root`.
 - Change the field colour between scenes. A cut from pink to dark green is an event; a cut from grey to grey is not.
 - Colour means something. If red marks an error, red is not also a decoration.
 - Avoid pure `#000` and `#fff` beside colours. Tint the darks and lights towards the palette.
