@@ -6,7 +6,7 @@
 
 **Ask Claude for a video. Get a finished one.**
 
-A skill that teaches Claude to plan, draw, animate, voice, score and check a video.<br>Claude wrote every move above in code, over public-domain photographs. No After Effects and no video model.<br>**[▶ Watch it with sound](https://youtu.be/DCE_Y5snzQM)** (32 seconds)
+Awesome Video is a free video skill for Claude Code. It teaches Claude to plan, draw, animate, voice, score and check a video, and gives you an MP4.<br>Claude wrote every move above in code, over public-domain photographs. No After Effects and no video model.<br>**[▶ Watch it with sound](https://youtu.be/DCE_Y5snzQM)** (32 seconds)
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-0e1036)](LICENSE) [![Checks](https://github.com/awesome-video-skills/awesome-video-skills/actions/workflows/check.yml/badge.svg)](https://github.com/awesome-video-skills/awesome-video-skills/actions/workflows/check.yml) [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-2338e0)](https://agentskills.io)
 
@@ -14,7 +14,7 @@ A skill that teaches Claude to plan, draw, animate, voice, score and check a vid
 
 </div>
 
-## Install
+## Install the video skill
 
 ```bash
 npx skills add awesome-video-skills/awesome-video-skills
@@ -29,7 +29,9 @@ Or, inside Claude Code:
 
 You need [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) and Chrome, Edge, Brave or Chromium. For narration, add [uv](https://docs.astral.sh/uv/). There is no account, no API key and no watermark.
 
-## Then just ask
+It is built for Claude Code. It uses the open [Agent Skills](https://agentskills.io) format, and it has also been run in Codex. If another agent gives you trouble, [tell us](https://github.com/awesome-video-skills/awesome-video-skills/issues).
+
+## Make a video with Claude
 
 > Make a 30 second launch video for this repo. Look at the README and the app first.
 
@@ -141,11 +143,24 @@ examples/               full source of the films on this page
 
 </details>
 
+## Questions
+
+**Can Claude make videos?** Yes, by writing them as code. With this skill, Claude Code plans the film, draws it as a web page, renders every frame, adds voice, music and effects, and saves an MP4.
+
+**Is this for watching videos or making them?** Making them. It can also cut, reframe, grade and caption footage that you already have.
+
+**What does it cost?** The skill is free and MIT licensed. You need your own access to Claude.
+
+**Where does it run?** Rendering, narration and sound run on your computer. Claude reads whatever you show it, as in any Claude Code session.
+
+**Do I need After Effects or Remotion?** No. The skill has its own small timeline, `stage.js`, and renders with a Chromium browser and ffmpeg.
+
 ## Honest limits
 
 - It draws and edits. It does not generate photorealistic people or places; for those, bring footage or use a video model, then edit the clips here.
 - Claude can measure the sound but cannot hear it. Listen once before you post.
 - The built-in music is simple. A licensed track will lift a serious launch, and the skill can mix it in.
+- It is tested on macOS and Linux. Windows should work but has not been tested yet; reports are welcome.
 - Voices are best in English. Other languages work, with less even quality.
 
 ## Other good tools
