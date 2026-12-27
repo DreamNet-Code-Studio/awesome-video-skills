@@ -24,6 +24,8 @@ jobs:
           node $S/sound.mjs /tmp/film
           node $S/render.mjs /tmp/film --draft --blur 2
           node $S/check.mjs /tmp/film --video build/draft.mp4
+      - name: Test the size and colour checks
+        run: node tests/numbers.mjs
       - name: Check an example film
         run: |
           (cd examples/one-dot && npm install --silent)
