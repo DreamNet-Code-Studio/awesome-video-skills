@@ -48,6 +48,8 @@ Every `at` is in seconds from the start of the scene. Calls chain.
 | `s.set(target, {prop: value}, at)` | Changes at once |
 | `s.count(target, a, b, {at, dur, format})` | Number that runs |
 | `s.type(target, {at, cps})` | Typewriter, with a still layout |
+| `s.rise(target, at, {by, y, blur, dur, stagger, out})` | Words arrive out of focus from below, and leave at `out` |
+| `s.cursor(target, [[t, x, y], ...], [clicks], [tipX, tipY])` | A pointer that travels and clicks |
 | `s.camera([{at, x, y, scale, rotate, ease, from}], target?)` | Moves `.cam` or `[data-depth]` layers |
 | `s.morph(path, [d1, d2], {at, dur, turn})` | Shape to shape |
 | `s.along(target, path, {at, dur, turn})` | Moves down an SVG path |

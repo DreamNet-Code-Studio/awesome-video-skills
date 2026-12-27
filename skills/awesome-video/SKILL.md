@@ -38,11 +38,13 @@ Tell the user where the file is, how long it is, and anything you could not veri
 
 **Choose the look from the subject.** Before you write CSS, name three visual worlds that belong to this subject, such as a transit map, a seed packet, a cricket scorecard or a wiring diagram, and pick the least expected one that still fits. Then write down 3 to 5 colours, one type family with range, and one repeated device. [references/look.md](references/look.md) shows how.
 
+**Match the kind of film.** Launch films want real interface, a moving camera, photographs with depth and calm type: follow [references/launch.md](references/launch.md). Explainers, data stories and brand pieces want a graphic world of their own. If the user shows a reference, study it frame by frame and copy its method, never its design.
+
 **Refuse the default.** These are what appears when nobody chooses. Use one only if the brief demands it:
 
 | Default | Instead |
 |---|---|
-| Purple-to-blue gradient, glowing blobs, glass cards | Flat colour fields that change from scene to scene |
+| Purple-to-blue gradient, glowing blobs, empty glass cards | A real photograph, or flat colour fields that change from scene to scene |
 | Near-black background with one neon accent | A palette taken from the subject |
 | Cream page, thin serif, terracotta accent | The same: ask what this subject looks like |
 | Centred title over a centred subtitle | Type that is cropped, stacked, or shares the frame with an object |
@@ -75,6 +77,7 @@ Tell the user where the file is, how long it is, and anything you could not veri
 | When | Read |
 |---|---|
 | Planning any video, or writing narration | [story.md](references/story.md) |
+| Launch, promo, product or app film, or "like Apple / Notion / Stripe" | [launch.md](references/launch.md), before the others |
 | Choosing colour, type and composition | [look.md](references/look.md) |
 | Animating: easing, camera, transitions, morphs, depth | [motion.md](references/motion.md) |
 | Writing scene code | [engine.md](references/engine.md) |

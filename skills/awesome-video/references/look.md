@@ -29,11 +29,12 @@ Write the choice as a rule that can be broken: "Everything sits on a 12-column s
 
 ## Type
 
-The project ships three open fonts, each with a job:
+The project ships four open fonts, each with a job:
 
 | Font | Range | Good for |
 |---|---|---|
 | Archivo | weight 100-900, width 62-125% | Headlines. Animate the width: `fontStretch: ['62%', '125%']` |
+| Inter | weight 100-900, optical sizes | Launch films and interface; quiet and exact |
 | Martian Mono | weight 100-800, width 75-112% | Code, labels, counters |
 | Newsreader | weight 200-800, optical sizes | Long lines, quotes, a quieter voice |
 
