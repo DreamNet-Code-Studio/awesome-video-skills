@@ -6,7 +6,7 @@
 
 **Ask Claude for a video. Get a finished one.**
 
-A skill that teaches Claude to plan, draw, animate, voice, score and check a video.<br>Claude wrote every move above in code, over public-domain photographs. No After Effects and no video model.<br>**[▶ Watch it with sound](https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.1.0/launch.mp4)** (32 seconds)
+A skill that teaches Claude to plan, draw, animate, voice, score and check a video.<br>Claude wrote every move above in code, over public-domain photographs. No After Effects and no video model.<br>**[▶ Watch it with sound](https://youtu.be/DCE_Y5snzQM)** (32 seconds)
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-0e1036)](LICENSE) [![Checks](https://github.com/awesome-video-skills/awesome-video-skills/actions/workflows/check.yml/badge.svg)](https://github.com/awesome-video-skills/awesome-video-skills/actions/workflows/check.yml) [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-2338e0)](https://agentskills.io)
 
