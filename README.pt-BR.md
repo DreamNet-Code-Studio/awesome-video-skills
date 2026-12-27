@@ -35,7 +35,7 @@ Você precisa do [Node 20+](https://nodejs.org), do [ffmpeg](https://ffmpeg.org)
 
 > Transforme `sales.csv` em um vídeo vertical sobre o nosso melhor mês.
 
-> Corte `interview.mov` para os melhores 45 segundos, deixe a cor mais quente e coloque legendas.
+> Corte `interview.mov` de 0:40 a 1:25, deixe na vertical e com a cor um pouco mais quente.
 
 ## Filmes
 
@@ -63,7 +63,7 @@ Você precisa do [Node 20+](https://nodejs.org), do [ffmpeg](https://ffmpeg.org)
 | **Câmera** | Aproximações, movimentos laterais e paralaxe com quantas camadas quiser |
 | **Montagem** | Filmagens com quadros exatos, variação de velocidade, reenquadramento, cortes em J e em L |
 | **Cor** | Sombras, médios e luzes, grão, cenas que vão do meio-dia à noite |
-| **Voz** | Narração natural no seu computador, com o tempo de cada palavra para as legendas |
+| **Voz** | Narração natural no seu computador, com o tempo estimado de cada palavra para as legendas |
 | **Som** | Música e efeitos criados a partir da linha do tempo, que abaixam sob a voz, em -14 LUFS |
 | **Formatos** | Horizontal, vertical e quadrado, até 4K |
 
@@ -71,7 +71,7 @@ Você precisa do [Node 20+](https://nodejs.org), do [ffmpeg](https://ffmpeg.org)
 
 **Decide antes de desenhar.** O Claude escreve a frase que o vídeo precisa dizer, escolhe um mundo visual que vem do assunto e lista os clichês que não vai usar. Degradê roxo está na lista.
 
-**A voz define o tempo.** A narração vem primeiro, então a imagem cai exatamente na palavra.
+**A voz define o tempo.** A narração vem primeiro, então a duração de cada cena vem da voz real.
 
 **O som nasce da imagem.** Cada impacto na linha do tempo deixa uma marca, e a trilha é feita dessas marcas.
 

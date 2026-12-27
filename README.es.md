@@ -35,7 +35,7 @@ Necesitas [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) y Chrome,
 
 > Convierte `sales.csv` en un vídeo vertical sobre nuestro mejor mes.
 
-> Corta `interview.mov` a los mejores 45 segundos, dale un tono más cálido y ponle subtítulos.
+> Corta `interview.mov` y deja la parte de 0:40 a 1:25, ponla en vertical y dale un tono un poco más cálido.
 
 ## Películas
 
@@ -63,7 +63,7 @@ Necesitas [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) y Chrome,
 | **Cámara** | Acercamientos, recorridos y paralaje con las capas que quieras |
 | **Montaje** | Material real fotograma a fotograma, cambios de velocidad, reencuadre, cortes en J y en L |
 | **Color** | Sombras, medios y luces, grano, escenas que pasan del mediodía a la noche |
-| **Voz** | Narración natural en tu propio equipo, con tiempos por palabra para los subtítulos |
+| **Voz** | Narración natural en tu propio equipo, con tiempos estimados por palabra para los subtítulos |
 | **Sonido** | Música y efectos creados desde la línea de tiempo, que bajan con la voz, a -14 LUFS |
 | **Formatos** | Horizontal, vertical y cuadrado, hasta 4K |
 
@@ -71,7 +71,7 @@ Necesitas [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) y Chrome,
 
 **Decide antes de dibujar.** Claude escribe la frase que el vídeo debe decir, elige un mundo visual que sale del tema y anota los tópicos que no usará. Los degradados morados están en esa lista.
 
-**La voz marca el tiempo.** La narración se hace primero, así que la imagen cae justo en la palabra.
+**La voz marca el tiempo.** La narración se hace primero, así que la duración de cada escena sale de la voz real.
 
 **El sonido nace de la imagen.** Cada golpe en la línea de tiempo deja una marca, y la banda sonora se construye con ellas.
 

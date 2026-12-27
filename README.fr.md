@@ -35,7 +35,7 @@ Il faut [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) et Chrome, 
 
 > Transforme `sales.csv` en vidéo verticale sur notre meilleur mois.
 
-> Réduis `interview.mov` aux 45 meilleures secondes, réchauffe un peu l’image et ajoute des sous-titres.
+> Garde le passage de 0:40 à 1:25 de `interview.mov`, mets-le en vertical et réchauffe un peu l’image.
 
 ## Films
 
@@ -63,7 +63,7 @@ Il faut [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) et Chrome, 
 | **Caméra** | Avancées, travellings et parallaxe sur autant de plans que voulu |
 | **Montage** | Vraies images au photogramme près, variations de vitesse, recadrage, coupes en J et en L |
 | **Couleur** | Ombres, tons moyens, hautes lumières, grain, scènes qui passent de midi à la nuit |
-| **Voix** | Narration naturelle sur votre ordinateur, avec le temps de chaque mot pour les sous-titres |
+| **Voix** | Narration naturelle sur votre ordinateur, avec une estimation du temps de chaque mot pour les sous-titres |
 | **Son** | Musique et effets créés à partir de la timeline, atténués sous la voix, mixés à -14 LUFS |
 | **Formats** | Horizontal, vertical et carré, jusqu’à la 4K |
 
@@ -71,7 +71,7 @@ Il faut [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) et Chrome, 
 
 **Décider avant de dessiner.** Claude écrit la phrase que la vidéo doit dire, choisit un univers visuel tiré du sujet et note les clichés interdits. Les dégradés violets sont sur la liste.
 
-**La voix donne le temps.** La narration est faite en premier : l’image tombe donc sur le mot.
+**La voix donne le temps.** La narration est faite en premier : la durée de chaque scène vient donc de la vraie voix.
 
 **Le son vient de l’image.** Chaque impact laisse une marque sur la timeline, et la bande-son est construite à partir de ces marques.
 

@@ -1,6 +1,6 @@
 ---
 name: awesome-video
-description: Makes videos with Claude - finished MP4 files with motion design, voice, music and sound effects, built from code with free local tools. Covers launch films, explainers, product demos, social shorts, kinetic type, logo stings, data stories, animated charts, and editing or grading real footage. Use this whenever the user wants a video, animation, promo, trailer, reel, short, motion graphics, intro, or an After Effects, Illustrator or DaVinci Resolve style result, wants to turn a page, repo, script, article or data into a video, or wants an existing clip cut, captioned or graded, even if they never say "skill" or name a tool.
+description: Makes videos with Claude - finished MP4 files with motion design, voice, music and sound effects, built from code with free local tools. Covers launch films, explainers, product demos, social shorts, kinetic type, logo stings, data stories, animated charts, and editing or grading real footage. Use this whenever the user wants a video, animation, promo, trailer, reel, short, motion graphics, intro, or an After Effects, Illustrator or DaVinci Resolve style result, wants to turn a page, repo, script, article or data into a video, or wants an existing clip cut, reframed or graded, even if they never say "skill" or name a tool.
 license: MIT
 compatibility: Needs Node 20+, ffmpeg and a Chromium browser. Narration needs uv (Python). Tested on macOS and Linux; not yet tested on Windows.
 ---

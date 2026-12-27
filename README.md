@@ -31,6 +31,8 @@ You need [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) and Chrome
 
 It is built for Claude Code. It uses the open [Agent Skills](https://agentskills.io) format, and it has also been run in Codex. If another agent gives you trouble, [tell us](https://github.com/awesome-video-skills/awesome-video-skills/issues).
 
+This is one skill that you install, not a list of links. Guides: [install](https://awesome-video-skills.github.io/install/) · [how the launch film was made](https://awesome-video-skills.github.io/examples/launch-video/) · [turn a CSV into a video](https://awesome-video-skills.github.io/examples/csv-to-video/) · [same prompt, with and without the skill](https://awesome-video-skills.github.io/examples/sky-pinball/)
+
 ## Make a video with Claude
 
 > Make a 30 second launch video for this repo. Look at the README and the app first.
@@ -41,7 +43,7 @@ It is built for Claude Code. It uses the open [Agent Skills](https://agentskills
 
 > Turn `sales.csv` into a vertical video about our best month.
 
-> Cut `interview.mov` down to the best 45 seconds, warm it up a bit and add captions.
+> Cut `interview.mov` to the part from 0:40 to 1:25, make it vertical and warm it up a bit.
 
 ## Films
 
@@ -83,7 +85,7 @@ Claude can already make a good video by itself, and this is one run of each, not
 | **Camera** | Pushes, pans, and parallax over as many layers as you like |
 | **Editing** | Real footage with exact frames, speed ramps, reframing, J and L cuts |
 | **Colour** | Lift, gamma and gain, film grain, photographs recoloured from noon to night |
-| **Voice** | Natural narration that runs on your computer, with word timings for captions |
+| **Voice** | Natural narration that runs on your computer, with estimated word timings for captions |
 | **Sound** | Music and effects made from the timeline, ducked under the voice, mixed to -14 LUFS |
 | **Formats** | Wide, vertical and square, up to 4K |
 
@@ -91,7 +93,7 @@ Claude can already make a good video by itself, and this is one run of each, not
 
 **It decides before it draws.** The skill makes Claude write one sentence that the video must say, choose a visual world from the subject, and list the clichés it will not use. Purple gradients are on that list.
 
-**The voice sets the timing.** Narration is made first, so pictures land on words and not near them.
+**The voice sets the timing.** Narration is made first, so the length of each scene comes from real speech. The start and end of each line are measured; word times inside a line are estimated.
 
 **Sound comes from the picture.** Each landing on the timeline leaves a mark, and the soundtrack is built from those marks.
 

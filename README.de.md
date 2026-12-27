@@ -35,7 +35,7 @@ Du brauchst [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) und Chr
 
 > Mach aus `sales.csv` ein Hochformat-Video über unseren besten Monat.
 
-> Kürze `interview.mov` auf die besten 45 Sekunden, mach die Farben etwas wärmer und füge Untertitel hinzu.
+> Schneide aus `interview.mov` den Teil von 0:40 bis 1:25, mach ihn hochkant und die Farben etwas wärmer.
 
 ## Filme
 
@@ -63,7 +63,7 @@ Du brauchst [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) und Chr
 | **Kamera** | Fahrten, Schwenks und Parallaxe über beliebig viele Ebenen |
 | **Schnitt** | Bildgenaues Realmaterial, Tempowechsel, neuer Bildausschnitt, J- und L-Cuts |
 | **Farbe** | Tiefen, Mitten und Lichter, Filmkorn, Szenen von Mittag bis Nacht |
-| **Stimme** | Natürliche Sprecherstimme auf deinem Rechner, mit Wortzeiten für Untertitel |
+| **Stimme** | Natürliche Sprecherstimme auf deinem Rechner, mit geschätzten Wortzeiten für Untertitel |
 | **Ton** | Musik und Effekte aus der Timeline, leiser unter der Stimme, gemischt auf -14 LUFS |
 | **Formate** | Quer, hoch und quadratisch, bis 4K |
 
@@ -71,7 +71,7 @@ Du brauchst [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) und Chr
 
 **Erst entscheiden, dann zeichnen.** Claude schreibt den einen Satz, den das Video sagen soll, wählt eine Bildwelt aus dem Thema und notiert die verbotenen Klischees. Lila Verläufe stehen auf der Liste.
 
-**Die Stimme gibt die Zeit vor.** Die Sprecherstimme entsteht zuerst, deshalb sitzt das Bild genau auf dem Wort.
+**Die Stimme gibt die Zeit vor.** Die Sprecherstimme entsteht zuerst, deshalb richtet sich die Länge jeder Szene nach echter Sprache.
 
 **Der Ton kommt aus dem Bild.** Jeder Aufprall hinterlässt eine Marke auf der Timeline, und aus diesen Marken entsteht die Tonspur.
 
