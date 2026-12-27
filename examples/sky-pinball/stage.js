@@ -56,21 +56,30 @@
     return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   }
   const NUM = /-?\d*\.?\d+(?:e-?\d+)?/g;
-  function hex(v) {
-    return String(v).replace(/#([0-9a-f]{3,8})\b/gi, (_, h) => {
+  // Every colour as rgba(r, g, b, a), with var() and rgb(from colour r g b / a) worked out, so that any two can blend.
+  function hex(v, el) {
+    v = String(v);
+    for (let i = 0; i < 5 && v.includes('var('); i++) v = v.replace(/var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*))?\)/g, (_, n, or) => getComputedStyle(el || document.documentElement).getPropertyValue(n).trim() || or || '');
+    v = v.replace(/#([0-9a-f]{3,8})\b/gi, (_, h) => {
       if (h.length < 6) h = h.replace(/./g, '$&$&');
       const n = i => parseInt(h.slice(i, i + 2), 16);
       return 'rgba(' + n(0) + ', ' + n(2) + ', ' + n(4) + ', ' + (h.length === 8 ? n(6) / 255 : 1) + ')';
     });
+    const alpha = a => a === undefined ? 1 : /%/.test(a) ? parseFloat(a) / 100 : +a;
+    v = v.replace(/rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)/g, (_, r, g, b, a) => 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha(a) + ')');
+    return v.replace(/rgba?\(\s*from\s+rgba\(([^,]+), ([^,]+), ([^,]+), ([^)]+)\)\s+r\s+g\s+b\s*(?:\/\s*([\d.]+%?)\s*)?\)/g, (_, r, g, b, own, a) => 'rgba(' + r + ', ' + g + ', ' + b + ', ' + (a === undefined ? own : alpha(a)) + ')');
   }
-  function mix(a, b, p) { // numbers, colours, or any strings with the same shape
+  function mix(a, b, p, el) { // numbers, colours, or any strings with the same shape
     if (typeof a === 'number' && typeof b === 'number') return lerp(a, b, p);
     if (p <= 0) return a; if (p >= 1) return b;
-    a = hex(a); b = hex(b);
+    a = hex(a, el); b = hex(b, el);
     const x = a.match(NUM) || [], y = b.match(NUM) || [];
     if (x.length !== y.length) return p < .5 ? a : b;
-    let i = 0; const colour = /rgb/.test(b);
-    return b.replace(NUM, () => { const n = lerp(+x[i], +y[i], p); i++; return colour && (i % 4) ? Math.round(n) : +n.toFixed(4); });
+    let i = 0;
+    return b.replace(NUM, (_, at) => { // whole numbers for red, green and blue; everything else, alpha too, keeps its fraction
+      const n = lerp(+x[i], +y[i], p), c = /rgba\(([^()]*)$/.exec(b.slice(0, at)); i++;
+      return c && c[1].split(',').length < 4 ? Math.round(n) : +n.toFixed(4);
+    });
   }
 
   const REST = { x: 0, y: 0, z: 0, scale: 1, scaleX: 1, scaleY: 1, rotate: 0, rotateX: 0, rotateY: 0, skewX: 0, skewY: 0, opacity: 1, blur: 0, draw: 1 };
@@ -287,7 +296,7 @@
       for (const tw of list) if (t >= tw.t0 - 1e-9 && (!cur || tw.t0 >= cur.t0)) cur = tw;
       if (!cur) { const first = list.reduce((a, b) => b.t0 < a.t0 ? b : a); return first.a !== null ? first.a : base0(el, prop); }
       const from = cur.a !== null ? cur.a : prior(list, cur, el, prop);
-      return mix(from, cur.b, cur.ease(clamp((t - cur.t0) / cur.d, 0, 1)));
+      return mix(from, cur.b, cur.ease(clamp((t - cur.t0) / cur.d, 0, 1)), el);
     }
     function prior(list, tw, el, prop) { let p = null; for (const o of list) if (o !== tw && o.t0 < tw.t0 && (!p || o.t0 > p.t0)) p = o; return p ? p.b : base0(el, prop); }
     const memo = new Map();
