@@ -89,7 +89,7 @@ v.scene('page', { start: at('page') - .3, dur: at('end') - at('page') }, s => {
 ## Marks for the checker
 
 - `data-decor`: texture or a picture of text, not for reading. The checker skips it and everything inside it, so mark the smallest element.
-- `data-allow="small safe overlap contrast read"`: this breaks a rule on purpose. List only the rules that you mean.
+- `data-allow="small safe overlap contrast read size colour"`: this breaks a rule on purpose. It holds for the element and everything inside it. List only the rules that you mean.
 
 ## Commands
 

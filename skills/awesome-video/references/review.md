@@ -9,6 +9,7 @@
 | `small-text`, `reading-time` | Cut words. Then enlarge, or hold longer |
 | `overlap`, `cut-off` | Fix the layout at the time given: `render.mjs --still T` |
 | `safe-zone` | Move it, or mark a deliberate crop with `data-allow="safe"` |
+| `off-scale`, `off-palette`, `near-sizes` | Use the nearest value in `:root`. A deliberate exception gets `data-allow="size"` or `"colour"` |
 | `contrast` | Change one colour a lot, not both a little |
 | `not-seekable` | Something keeps state, or uses a timer, `Math.random()` or a CSS animation |
 | `frozen` | Add a slow drift, or shorten the scene. A final hold of 2 s is fine |

@@ -4,7 +4,7 @@
 // Writes build/sheet.png (three frames per scene, labelled), build/strip.png (four frames a second,
 // when there is a rendered file) and build/check.json.
 // Exit code 1 means at least one FAIL. A WARN is a question for your eyes, not a verdict.
-// Mark intentional exceptions in the HTML: data-allow="small safe overlap contrast read", or data-decor for texture.
+// Mark intentional exceptions in the HTML: data-allow="small safe overlap contrast read size colour", or data-decor for texture.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { args, browser, open, playwright, run, serve, ts } from './lib.mjs';
@@ -24,6 +24,9 @@ await page.addStyleTag({ content: '*{pointer-events:auto!important}' });
 // Runs in the page: every readable piece of text at time t.
 const texts = t => page.evaluate(async t => {
   await window.__video.seek(t);
+  const allowed = e => { let s = ''; for (; e; e = e.parentElement) s += ' ' + ((e.dataset || {}).allow || ''); return s; }; // a mark holds for everything inside it
+  // SVG letters are sized in viewBox units; a camera move is not part of the size.
+  const view = e => { const s = e instanceof SVGElement && e.ownerSVGElement, v = s && s.viewBox.baseVal; if (!v || !v.width || !v.height) return 1; const x = s.clientWidth / v.width, y = s.clientHeight / v.height; return (/slice/.test(s.getAttribute('preserveAspectRatio')) ? Math.max(x, y) : Math.min(x, y)) || 1; };
   const host = e => { while (e.parentElement && e.parentElement.id !== 'stage' && (e.classList.contains('word') || e.classList.contains('char') || getComputedStyle(e).display === 'inline')) e = e.parentElement; return e; };
   const groups = new Map(), walk = document.createTreeWalker(document.querySelector('#stage'), NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode());) {
@@ -34,15 +37,17 @@ const texts = t => page.evaluate(async t => {
     const r = document.createRange(); r.selectNodeContents(n); const box = r.getBoundingClientRect(); if (box.width < 1 || box.height < 1) continue;
     // A line box is taller than its letters; trim it so that tight leading is not called a collision.
     const q = { left: box.left, right: box.right, top: box.top + box.height * .13, bottom: box.bottom - box.height * .17, width: box.width, height: box.height };
-    const h = host(e); if (!groups.has(h)) groups.set(h, { l: 1e9, t: 1e9, r: -1e9, b: -1e9, text: '', n: 0, hit: 0, px: 1e9, big: 0 });
+    const h = host(e); if (!groups.has(h)) groups.set(h, { l: 1e9, t: 1e9, r: -1e9, b: -1e9, text: '', n: 0, hit: 0, px: 1e9, big: 0, sizes: [], inks: [] });
     const g = groups.get(h), cs = getComputedStyle(e), k = e.offsetHeight ? e.getBoundingClientRect().height / e.offsetHeight : 1;
     g.l = Math.min(g.l, q.left); g.t = Math.min(g.t, q.top); g.r = Math.max(g.r, q.right); g.b = Math.max(g.b, q.bottom); g.text += n.textContent; g.n++;
-    const px = parseFloat(cs.fontSize) * (k > 0 && Math.abs(k - 1) > .03 ? k : 1); g.px = Math.min(g.px, px); g.big = Math.max(g.big, px);
+    const size = parseFloat(cs.fontSize) * view(e), px = size * (k > 0 && Math.abs(k - 1) > .03 ? k : 1); g.px = Math.min(g.px, px); g.big = Math.max(g.big, px);
+    const ok = allowed(e), ink = e instanceof SVGElement ? cs.fill : cs.webkitTextFillColor;
+    g.sizes.push(/size/.test(ok) ? null : size); g.inks.push(/colou?r/.test(ok) || /^(none|url)/.test(ink) ? null : ink);
     // Is it really visible here, or behind something solid? (Hit testing respects clip-path.)
     const x = (Math.max(0, q.left) + Math.min(innerWidth, q.right)) / 2, y = (Math.max(0, q.top) + Math.min(innerHeight, q.bottom)) / 2;
     for (const top of document.elementsFromPoint(x, y)) {
       if (top === e || h.contains(top)) { g.hit++; break; }
-      const c = getComputedStyle(top), alpha = /rgba\(.*, ([\d.]+)\)/.exec(c.backgroundColor);
+      const c = getComputedStyle(top), alpha = /(?:rgba\(.*,|\/)\s*([\d.]+)\)$/.exec(c.backgroundColor);
       if (top.contains(h) || /^(IMG|CANVAS|VIDEO)$/.test(top.tagName) || (top instanceof SVGGeometryElement && c.fill !== 'none') || c.backgroundImage !== 'none' || (!(top instanceof SVGElement) && (!alpha || +alpha[1] > .5))) { if (+c.opacity > .5 && !('decor' in top.dataset)) break; }
     }
   }
@@ -50,11 +55,27 @@ const texts = t => page.evaluate(async t => {
   for (const [e, g] of groups) {
     if (!g.hit || g.r < 0 || g.l > innerWidth || g.b < 0 || g.t > innerHeight) continue; // hidden behind something else, or off screen
     if (!e.dataset.vid) e.dataset.vid = Math.random().toString(36).slice(2) + id++;
-    const allow = (e.closest('[data-allow]') || { dataset: {} }).dataset.allow || '', sc = window.__video.scenes.filter(s => s.el.contains(e))[0];
+    const allow = allowed(e), sc = window.__video.scenes.filter(s => s.el.contains(e))[0];
     list.push({ id: e.dataset.vid, tag: (sc ? '#' + sc.name + ' ' : '') + '"' + g.text.trim().replace(/\s+/g, ' ').slice(0, 44) + '"', key: g.text.trim(), words: g.text.trim().split(/\s+/).length, allow, caption: !!e.closest('.captions'), scene: sc ? sc.name : '', ...g });
   }
   return list;
 }, t);
+
+// The film's own numbers: every --type-* and --color-* declared on :root.
+const system = await page.evaluate(() => {
+  const names = new Set(), scan = rules => { for (const r of rules) { try { if (r.styleSheet) scan(r.styleSheet.cssRules); else if (r.cssRules) scan(r.cssRules); } catch { /* from another origin */ } if (r.style && /(^|,)\s*(:root|html)\s*(,|$)/.test(r.selectorText || '')) for (const n of r.style) if (/^--(type|colou?r)-/.test(n)) names.add(n); } };
+  for (const s of document.styleSheets) try { scan(s.cssRules); } catch { /* a sheet from another origin */ }
+  const probe = document.querySelector('#stage').appendChild(document.createElement('i')), sizes = [], inks = [], unread = [];
+  for (const n of names) {
+    probe.style.cssText = ''; const p = n.startsWith('--type-') ? 'fontSize' : 'color'; probe.style[p] = `var(${n})`;
+    const raw = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); if (!CSS.supports(p === 'color' ? 'color' : 'font-size', raw)) { unread.push(n); continue; }
+    if (p === 'color') inks.push(getComputedStyle(probe).color); else sizes.push(parseFloat(getComputedStyle(probe).fontSize));
+  }
+  probe.remove(); return { sizes, inks, unread };
+});
+// Any CSS colour to [r, g, b, a]. The browser draws the rarer syntaxes; some browsers add noise to that, so read the plain ones directly.
+const rgba = list => page.evaluate(list => { const c = document.createElement('canvas'); c.width = c.height = 1; const x = c.getContext('2d', { willReadFrequently: true }); return list.map(v => { const n = (v.match(/[\d.]+/g) || []).map(Number), a = Math.round((n[3] === undefined ? 1 : n[3]) * 255); if (/^rgba?\(/.test(v)) return [n[0], n[1], n[2], a]; if (/^color\(srgb [\d.]+ [\d.]+ [\d.]+( \/ [\d.]+)?\)$/.test(v)) return [...n.slice(0, 3).map(c => Math.round(c * 255)), a]; x.clearRect(0, 0, 1, 1); x.fillStyle = '#000'; x.fillStyle = v; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data]; }); }, list);
+const usedSizes = new Map(), usedInks = new Map();
 
 const step = +(a.step || .2), life = new Map(); let prev = new Map();
 for (let t = 0; t < info.duration; t += step) {
@@ -62,6 +83,11 @@ for (let t = 0; t < info.duration; t += step) {
   for (const x of now) {
     const p = prev.get(x.id), still = p && Math.hypot(p.l - x.l, p.t - x.t) < 14 && Math.abs(p.r - p.l - x.r + x.l) < 14;
     if (!still) continue;
+    if (!x.caption) {
+      // Each piece of text is compared with itself, so a colour on its way from one value to another does not count.
+      x.sizes.forEach((v, i) => { if (v !== null && p.sizes[i] === v && !usedSizes.has(v)) usedSizes.set(v, { t, tag: x.tag }); });
+      x.inks.forEach((v, i) => { if (v !== null && p.inks[i] === v && !usedInks.has(v)) usedInks.set(v, { t, tag: x.tag }); });
+    }
     const L = life.get(x.id) || { ...x, held: 0, at: t }; L.held += step; L.words = Math.max(L.words, x.words); life.set(x.id, L);
     if (x.px < minPx && !x.allow.includes('small')) say('FAIL', 'small-text', t, `${x.tag} is ${Math.round(x.px)}px; the minimum at this size is ${Math.round(minPx)}px`);
     if ((x.l < -2 || x.r > W + 2 || x.t < -2 || x.b > H + 2) && !x.allow.includes('safe')) say('FAIL', 'cut-off', t, `${x.tag} runs off the frame`);
@@ -77,6 +103,36 @@ for (let t = 0; t < info.duration; t += step) {
 for (const L of life.values()) { // subtitle practice: about 3 words a second, plus time to find the text
   const need = L.caption ? 0 : .4 + L.words * .27;
   if (L.held + step < need && !L.allow.includes('read')) say(L.held + step < need * .6 ? 'FAIL' : 'WARN', 'reading-time', L.at, `${L.tag} holds still for ${L.held.toFixed(1)}s; ${L.words} words need about ${need.toFixed(1)}s`);
+}
+
+// Solid areas that keep one colour for at least two of three moments in a scene, and cover 0.5% of the frame.
+if (system.inks.length) for (const s of info.scenes) {
+  const n = new Map();
+  for (const p of [.3, .55, .8]) for (const [id, v, tag] of await page.evaluate(async t => {
+    await window.__video.seek(t); const list = [];
+    for (const e of document.querySelectorAll('#stage, #stage *')) {
+      if (e.closest('[data-decor],defs,.captions,script,style') || e.closest('[data-allow*="color"],[data-allow*="colour"]') || (e.id === 'stage' && /^(#000|rgb\(0, 0, 0\))$/.test(e.style.background))) continue; // the last one is stage.js's own default
+      const c = getComputedStyle(e), v = e instanceof SVGLineElement || (e instanceof SVGGeometryElement && c.fillOpacity < .05) ? 'none' : e instanceof SVGGeometryElement ? c.fill : e instanceof SVGElement ? 'none' : c.backgroundColor; if (v === 'none' || v.startsWith('url')) continue;
+      const r = e.getBoundingClientRect(), w = Math.min(innerWidth, r.right) - Math.max(0, r.left), h = Math.min(innerHeight, r.bottom) - Math.max(0, r.top); if (w <= 0 || h <= 0 || w * h < innerWidth * innerHeight * .005) continue;
+      let o = 1; for (let p = e; p; p = p.parentElement) { const q = getComputedStyle(p); o = q.display === 'none' || q.visibility === 'hidden' ? 0 : o * q.opacity; } if (o < .5) continue;
+      if (!e.dataset.fid) e.dataset.fid = Math.random().toString(36).slice(2);
+      const sc = window.__video.scenes.find(s => s.el.contains(e)); list.push([e.dataset.fid, v, (sc ? '#' + sc.name + ' ' : '') + e.tagName.toLowerCase() + (e.classList[0] ? '.' + e.classList[0] : e.id ? '#' + e.id : '')]);
+    }
+    return list;
+  }, s.start + s.dur * p)) { const k = id + v; n.set(k, (n.get(k) || 0) + 1); if (n.get(k) === 2 && !usedInks.has(v)) usedInks.set(v, { t: s.start + s.dur * p, tag }); }
+}
+const some = l => l.slice(0, 5).join(', ') + (l.length > 5 ? ` and ${l.length - 5} more` : '');
+if (system.sizes.length) {
+  const off = [...usedSizes].filter(([v]) => !system.sizes.some(s => Math.abs(s - v) < .6)).sort((x, y) => x[0] - y[0]);
+  if (off.length) say('WARN', 'off-scale', off[0][1].t, `${off.length} text size${off.length > 1 ? 's are' : ' is'} not a --type-* value: ${some(off.map(([v, u]) => `${+v.toFixed(1)}px ${u.tag}`))}`);
+} else {
+  const all = [...usedSizes.keys()].sort((x, y) => x - y), near = all.flatMap((v, i) => i && v / all[i - 1] < 1.12 && v - all[i - 1] >= .6 ? [`${+all[i - 1].toFixed(1)} and ${+v.toFixed(1)} px`] : []);
+  if (near.length) say('WARN', 'near-sizes', null, `the film uses ${all.length} text sizes, and some are almost the same: ${some(near)}. Fix a short list as --type-* in :root`);
+}
+if (system.inks.length) {
+  const keys = [...usedInks.keys()], vals = await rgba(keys), list = await rgba(system.inks), hex = c => '#' + c.slice(0, 3).map(v => v.toString(16).padStart(2, '0')).join('');
+  const off = new Map(); keys.forEach((k, i) => { const c = vals[i]; if (c[3] > 12 && !list.some(l => Math.abs(l[0] - c[0]) + Math.abs(l[1] - c[1]) + Math.abs(l[2] - c[2]) <= (c[3] < 255 ? 24 : 6)) && !off.has(hex(c))) off.set(hex(c), usedInks.get(k)); });
+  if (off.size) say('WARN', 'off-palette', [...off.values()][0].t, `${off.size} colour${off.size > 1 ? 's are' : ' is'} not a --color-* value: ${some([...off].map(([h, u]) => `${h} ${u.tag}`))}${system.unread.length ? `. Not readable as a colour or size: ${some(system.unread)}` : ''}`);
 }
 
 // Contrast is measured on real pixels: the same frame with and without its text.
