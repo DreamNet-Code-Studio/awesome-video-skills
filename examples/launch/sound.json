@@ -1,0 +1,6 @@
+{ "bpm": 112, "key": "D", "mode": "major", "chords": ["I", "V", "vi", "IV"], "offset": 1.036, "sfxGain": -2, "fadeOut": 2.2,
+  "sections": [
+    { "at": 0, "layers": ["pad"] }, { "at": 3.1, "layers": ["pad", "arp"] },
+    { "at": 7.4, "layers": ["pad", "arp", "bass", "hat"] }, { "at": 11.7, "layers": ["pad", "bass", "kick", "clap", "hat", "arp"] },
+    { "at": 18.6, "layers": ["pad", "arp", "bass"] }, { "at": 22.9, "layers": ["pad", "bass", "kick", "clap", "hat", "arp"] },
+    { "at": 29.3, "layers": ["pad", "arp"] } ] }

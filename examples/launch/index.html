@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Awesome Video: launch film</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter.ttf); font-weight: 100 900; }
+@font-face { font-family: Mono; src: url(fonts/MartianMono.ttf); font-weight: 100 800; }
+* { box-sizing: border-box; margin: 0; }
+#stage { font-family: Inter; color: #fff; font-weight: 560; letter-spacing: -.035em; -webkit-font-smoothing: antialiased; font-optical-sizing: auto; }
+section { position: absolute; inset: 0; overflow: hidden; }
+.bg { position: absolute; left: -3%; top: -3%; width: 106%; height: 106%; object-fit: cover; }
+.fill { position: absolute; inset: 0; }
+.cam { position: absolute; inset: 0; transform-origin: 0 0; }
+.mid { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+svg { display: block; }
+
+/* dawn */
+#title { top: 214px; font-size: 246px; font-weight: 640; letter-spacing: -.055em; line-height: 1.2; }
+#intro { top: 150px; font-size: 58px; font-weight: 520; }
+#burn { background: #ffe3d6; }
+
+/* make */
+#ask { top: 330px; font-size: 80px; font-weight: 600; color: #2b1407; }
+.panel { position: absolute; background: #15110e; box-shadow: 0 60px 140px #1c0d0470, inset 0 0 0 1.5px #ffffff26; overflow: hidden; }
+.prompt { position: absolute; left: 0; top: 0; width: 1080px; height: 220px; }
+#words { position: absolute; left: 44px; top: 40px; font-size: 42px; font-weight: 480; letter-spacing: -.025em; white-space: nowrap; }
+.chip { position: absolute; left: 40px; bottom: 34px; height: 54px; padding: 0 22px; border-radius: 27px; background: #ffffff1a; font-size: 29px; line-height: 53px; font-weight: 500; letter-spacing: -.02em; color: #ffd9a3; }
+.send { position: absolute; right: 34px; bottom: 30px; width: 64px; height: 64px; border-radius: 50%; background: #ffab3d; }
+.send svg { position: absolute; inset: 15px; }
+.ring { position: absolute; width: 64px; height: 64px; right: 34px; bottom: 30px; border-radius: 50%; border: 3px solid #ffcf8f; }
+.cursor { position: absolute; left: 0; top: 0; width: 58px; height: 66px; filter: drop-shadow(0 6px 10px #0007); }
+
+.edit { position: absolute; inset: 0; }
+.clock { position: absolute; right: 44px; top: 42px; font-family: Mono; font-size: 28px; font-weight: 400; letter-spacing: -.04em; color: #ffd9a3; }
+.track { position: absolute; left: 44px; right: 44px; height: 54px; }
+.track i { position: absolute; left: 0; top: 8px; font-style: normal; font-size: 28px; font-weight: 500; letter-spacing: -.02em; color: #ffffffb8; }
+.clip { position: absolute; top: 0; height: 46px; border-radius: 11px; transform-origin: 0 50%; overflow: hidden; }
+.clip img { position: absolute; top: -40px; height: 130px; opacity: .85; }
+.key { position: absolute; top: 14px; width: 18px; height: 18px; border-radius: 3px; background: #fff; }
+.head { position: absolute; top: 536px; width: 4px; height: 300px; margin-left: -2px; border-radius: 2px; background: #fff; box-shadow: 0 0 24px #ffb45e; }
+.head::before { content: ''; position: absolute; left: -11px; top: -16px; width: 26px; height: 26px; border-radius: 8px 8px 13px 13px; background: #fff; }
+
+.ad { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #0f0a08; }
+.wire { background: #26201b; }
+.wire svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shot { position: absolute; inset: 0; overflow: hidden; }
+#a1 { position: absolute; left: 130px; top: 96px; font-size: 190px; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+#b { background: #f3e6d3; perspective: 1700px; }
+.order { position: absolute; left: 400px; top: 270px; width: 1120px; height: 540px; border-radius: 64px; background: #fffdf9; color: #2b120b; box-shadow: 0 80px 130px #7a3d1b40; transform-style: preserve-3d; }
+.order .pic { position: absolute; left: 40px; top: 40px; width: 460px; height: 460px; border-radius: 40px; background: url(img/cup.jpg) -196px -292px / 1500px; }
+.order h3 { position: absolute; left: 556px; top: 74px; font-size: 92px; font-weight: 640; letter-spacing: -.05em; white-space: nowrap; }
+.order p { position: absolute; left: 560px; top: 190px; font-size: 42px; font-weight: 480; color: #85644f; }
+.bar { position: absolute; left: 560px; top: 316px; width: 500px; height: 22px; border-radius: 11px; background: #f0e0cf; overflow: hidden; }
+.bar div { height: 100%; width: 100%; background: #b8371c; border-radius: 11px; transform-origin: 0 50%; }
+.eta { position: absolute; left: 560px; top: 372px; font-size: 58px; font-weight: 600; white-space: nowrap; }
+.e2 { color: #b8371c; }
+.eta span { font-variant-numeric: tabular-nums; }
+#c1 { top: 400px; font-size: 190px; font-weight: 620; letter-spacing: -.05em; }
+
+/* list */
+.item { position: absolute; left: 0; right: 0; top: 480px; height: 120px; line-height: 120px; text-align: center; font-size: 88px; white-space: nowrap; }
+.pill { position: absolute; top: 420px; left: 480px; width: 960px; height: 240px; border-radius: 64px; background: #1c08102e; backdrop-filter: blur(34px) brightness(.82); box-shadow: inset 0 0 0 2px #ffffff59, 0 40px 100px #1a041055; }
+.rail { position: absolute; left: 72px; right: 72px; top: 160px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #ff5a2b, #c063ff 50%, #2fd0d6); }
+.knob { position: absolute; left: 72px; top: 143px; width: 48px; height: 48px; margin-left: -24px; border-radius: 50%; background: #fff; box-shadow: 0 8px 24px #0006; }
+
+/* screens */
+.frame { position: absolute; overflow: hidden; border-radius: 40px; box-shadow: 0 50px 140px #06142488; }
+.frame img { position: absolute; width: 2036px; height: 1145px; }
+.rim { position: absolute; border-radius: 40px; box-shadow: inset 0 0 0 3px #ffffffd0; }
+#for { top: 398px; font-size: 62px; font-weight: 500; }
+.swap { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-size: 150px; font-weight: 620; letter-spacing: -.05em; line-height: 1.15; white-space: nowrap; }
+
+/* end */
+.cmd { position: absolute; left: 130px; top: 456px; width: 1660px; height: 150px; border-radius: 75px; background: #061a20c9; box-shadow: inset 0 0 0 2px #ffffff40, 0 50px 120px #03222b66; }
+#cmd { position: absolute; left: 66px; top: 50px; font: 400 35px/50px Mono; letter-spacing: -.05em; white-space: nowrap; }
+.copy { position: absolute; right: 24px; top: 24px; height: 102px; width: 196px; border-radius: 51px; background: #fff; color: #07313b; font-size: 38px; font-weight: 600; line-height: 100px; text-align: center; overflow: hidden; }
+.copy span { position: absolute; inset: 0; }
+.mark { position: absolute; left: 860px; top: 270px; width: 200px; height: 200px; border-radius: 46px; background: url(img/logo.png) center / cover; box-shadow: 0 40px 100px #03222b66; }
+#name { top: 500px; font-size: 168px; font-weight: 640; letter-spacing: -.055em; line-height: 1.15; }
+#free { top: 716px; font-size: 50px; font-weight: 500; letter-spacing: -.025em; }
+#play { position: absolute; top: 0; bottom: 0; width: 5px; margin-left: -2px; background: #fff; box-shadow: 0 0 50px 8px #ffd2a0cc; z-index: 500; }
+#play::before { content: ''; position: absolute; left: -20px; top: 0; width: 45px; height: 45px; background: #fff; border-radius: 0 0 22px 22px; }
+</style>
+
+<div id="stage">
+  <section id="dawn">
+    <img class="bg sky" src="img/peak.jpg">
+    <div class="fill" style="background:linear-gradient(#40152c66,#0000 55%)"></div>
+    <div class="mid" id="intro">Introducing</div>
+    <div class="mid" id="title">Awesome Video</div>
+    <img class="bg rock" src="img/peak-front.webp">
+    <div class="fill" id="burn"></div>
+  </section>
+
+  <section id="make">
+    <img class="bg field" src="img/field.jpg">
+    <img class="bg near" src="img/field-soft.jpg" style="-webkit-mask-image:linear-gradient(#0000 62%,#000 92%)">
+    <div class="fill" style="background:linear-gradient(#ffd9a640,#7a3a1033)"></div>
+    <div class="fill lakewrap"><img class="bg lake" src="img/lake-soft.jpg"><div class="fill" style="background:#1a120a3d"></div></div>
+    <div class="cam">
+      <div class="mid" id="ask">What are we making?</div>
+      <div class="panel">
+        <div class="prompt">
+          <div id="words" data-allow="read safe cut">Make a launch video for my coffee app</div>
+          <div class="chip" data-allow="safe cut read">/awesome-video</div>
+          <div class="send"><svg viewBox="0 0 34 34" fill="none" stroke="#2a1503" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 29V6M7 15 17 5l10 10"/></svg></div>
+          <div class="ring"></div>
+        </div>
+        <div class="edit">
+          <div class="clock">00:00</div>
+          <div id="tracks"></div>
+          <div class="head"></div>
+        </div>
+      </div>
+      <div class="ad">
+        <div class="fill wire"><svg viewBox="0 0 1920 1080" fill="none" stroke="#ffffff66" stroke-width="5"><path d="M0 0 1920 1080M1920 0 0 1080" stroke="#ffffff1f"/><ellipse cx="560" cy="700" rx="250" ry="90"/><path d="M310 700c0 190 90 300 250 300s250-110 250-300"/><g stroke="#ffb45e"><path d="M120 110h470v170h-470z"/><path d="M120 300h560v170h-560z"/></g><g fill="#ffb45e" stroke="none"><path d="M108 98h24v24h-24zM578 98h24v24h-24zM108 268h24v24h-24zM578 268h24v24h-24z"/></g></svg></div>
+        <div class="shot" id="a"><img class="bg cup" src="img/cup.jpg"><div id="a1">Your<br>usual,</div></div>
+        <div class="shot" id="b">
+          <div class="order"><div class="pic"></div><h3>Flat white</h3><p>Oat milk, extra hot</p><div class="bar"><div></div></div><div class="eta e1">Ready in <span>4</span> min</div><div class="eta e2">Ready now</div></div>
+        </div>
+        <div class="shot" id="c"><img class="bg cheers" src="img/cheers.jpg"><div class="fill" style="background:#1a08048c"></div><div class="mid" id="c1">before you ask.</div></div>
+      </div>
+      <svg class="cursor" viewBox="0 0 58 66"><path d="M8 5 50 38 30 41 19 60Z" fill="#fff" stroke="#1b130d" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <section id="list">
+    <img class="bg sky" src="img/fire.jpg"><img class="bg sky violet" src="img/fire-violet.jpg"><img class="bg sky teal" src="img/fire-teal.jpg">
+    <div class="fill" style="background:radial-gradient(#1206185c 20%,#12061826 75%)"></div>
+    <div class="pill"><div class="rail"></div><div class="knob"></div></div>
+    <div id="items"></div>
+    <svg class="cursor" viewBox="0 0 58 66"><path d="M8 5 50 38 30 41 19 60Z" fill="#fff" stroke="#1b130d" stroke-width="4" stroke-linejoin="round"/></svg>
+  </section>
+
+  <section id="screens">
+    <img class="bg" src="img/blue-soft.jpg"><div class="fill dim" style="background:#06122466"></div>
+    <div class="frame"><img src="img/blue.jpg"><div class="fill" style="background:#0a1a3040"></div></div>
+    <div class="rim"></div>
+    <div class="mid" id="for">One skill for</div>
+    <div class="swap">YouTube</div><div class="swap">Shorts</div><div class="swap">the feed</div><div class="swap">every screen</div>
+  </section>
+
+  <section id="end">
+    <img class="bg sky" src="img/above.jpg"><div class="fill" style="background:linear-gradient(#04202a30,#04202a40)"></div>
+    <div class="cmd"><div id="cmd">npx skills add awesome-video-skills/awesome-video-skills</div><div class="copy"><span>Copy</span><span>Copied</span></div></div>
+    <div class="mark"></div>
+    <div class="mid" id="name">Awesome Video</div>
+    <div class="mid" id="free">Free and open source</div>
+    <svg class="cursor" viewBox="0 0 58 66"><path d="M8 5 50 38 30 41 19 60Z" fill="#fff" stroke="#1b130d" stroke-width="4" stroke-linejoin="round"/></svg>
+  </section>
+  <div id="play" data-decor></div>
+</div>
+
+<script src="stage.js"></script>
+<script>
+const { split, map, lerp, clamp, random } = Stage;
+const v = Stage.video({ width: 1920, height: 1080, fps: 60, background: '#ffe3d6' });
+const by = q => document.querySelector(q);
+
+// The house move: words arrive out of focus from just below, and leave the same way, faster.
+function rise(s, el, at, o = {}) {
+  const w = split(typeof el === 'string' ? s.$(el) : el, o.by || 'words');
+  s.tween(w, { y: [o.y || 60, 0], blur: [o.blur || 18, 0], opacity: [0, 1] }, { at, dur: o.dur || .8, ease: 'outExpo', stagger: o.stagger || .07 });
+  if (o.out) s.tween(w, { y: -40, blur: 16, opacity: 0 }, { at: o.out, dur: .28, ease: 'inCubic', stagger: .02 });
+}
+// Cursor: [time, x, y] keys, and a press that squeezes it.
+function pointer(s, el, keys, clicks) {
+  s.frame(t => {
+    let x = keys[0][1], y = keys[0][2];
+    for (let i = 1; i < keys.length; i++) { const [a, b] = [keys[i - 1], keys[i]]; if (t >= a[0]) { const p = map(t, a[0], b[0], 0, 1, 'inOutCubic'); x = lerp(a[1], b[1], p); y = lerp(a[2], b[2], p) - Math.sin(p * Math.PI) * Math.abs(b[1] - a[1]) * .06; } }
+    let k = 1; clicks.forEach(c => { k -= .2 * Math.max(0, 1 - Math.abs(t - c) / .11); });
+    el.style.transform = `translate(${x - 8}px,${y - 5}px) scale(${k})`;
+  });
+}
+
+v.scene('dawn', { dur: 3.5, intent: 'Name it, in a shot nobody expects from code' }, s => {
+  s.tween('.sky', { scale: [1.16, 1.02] }, { at: 0, dur: 4.4, ease: 'outCubic' })
+   .tween('.rock', { scale: [1.19, 1.023], y: [14, 0] }, { at: 0, dur: 4.4, ease: 'outCubic' })
+   .tween('#burn', { opacity: [.86, 0] }, { at: 0, dur: 1.3, ease: 'outCubic' });
+  rise(s, '#intro', .25);
+  s.tween(split(s.$('#title'), 'chars'), { y: [300, 0], opacity: [0, 1], blur: [14, 0] }, { at: .75, dur: 1.25, ease: 'outExpo', stagger: .028 });
+  s.sfx('whoosh', .9, { dur: 1.1, gain: .5 }).sfx('chime', 1.15, { note: 64, gain: .7 });
+});
+
+const P0 = { left: '420px', top: '470px', width: '1080px', height: '220px', borderRadius: '44px' }, P1 = { left: '220px', top: '90px', width: '1480px', height: '900px', borderRadius: '48px' };
+const CLICK = 4.35, OPEN = 4.65, RUN = 6.35, FULL = 8.55;
+v.scene('make', { dur: 14.2, overlap: .8, in: { type: 'wipe', dir: 'right', dur: .8, ease: 'inOutCubic' }, intent: 'One sentence goes in, a finished ad comes out' }, s => {
+  s.tween('.field', { scale: [1.4, 1.28], x: [-262, -240] }, { at: 0, dur: 5.4, ease: 'linear' })
+   .tween('.near', { scale: [1.5, 1.3], y: [120, 30], opacity: [.9, .9] }, { at: 0, dur: 5.4, ease: 'linear' });
+  rise(s, '#ask', .45);
+  s.tween('.panel', { y: [170, 0], opacity: [0, 1], blur: [16, 0] }, { at: .55, dur: .9, ease: 'outExpo' });
+  s.type('#words', { at: 1.35, cps: 25 });
+  for (let i = 0; i < 37; i += 2) s.sfx('key', 1.35 + i / 25, { gain: .5 });
+  // Push in to the words, follow the pointer to the button, then let go.
+  s.camera([{ at: 1.15, x: 0, y: 0, scale: 1 }, { at: 2.15, x: -760, y: -505, scale: 1.95, ease: 'inOutCubic' }, { from: 2.95, at: 4.05, x: -1290, y: -640, scale: 1.95, ease: 'inOutCubic' }, { from: 4.55, at: 5.55, x: 0, y: 0, scale: 1, ease: 'inOutQuart' }, { from: 5.6, at: 6.9, x: -150, y: -112, scale: 1.2 }, { from: 6.9, at: FULL, x: -250, y: -112, scale: 1.2, ease: 'linear' }, { from: FULL, at: FULL + .85, x: 0, y: 0, scale: 1, ease: 'inOutQuart' }]);
+  const cur = s.$('.cursor');
+  pointer(s, cur, [[2.7, 1180, 880], [4.1, 1436, 636], [4.6, 1436, 636], [5.3, 1530, 1130]], [CLICK]);
+  s.tween(cur, { opacity: [0, 1] }, { at: 2.7, dur: .2, ease: 'linear' }).set(cur, { opacity: 0 }, 5.3);
+  s.tween('.send', { scale: [1, .82] }, { at: CLICK - .08, dur: .08, ease: 'linear' }).to('.send', { scale: 1 }, { at: CLICK, dur: .5, ease: 'spring(.4)' });
+  s.tween('.ring', { scale: [1, 5], opacity: [.9, 0] }, { at: CLICK, dur: .7, ease: 'outCubic' }).set('.ring', { opacity: 0 }, 0);
+  s.sfx('pop', CLICK, { gain: 1.1 }).sfx('whoosh', OPEN + .4, { dur: .9, gain: .8 });
+
+  // The prompt box opens into an editor, while the evening arrives from the button.
+  s.tween('.prompt', { opacity: [1, 0], blur: [0, 14] }, { at: OPEN, dur: .3, ease: 'linear' });
+  s.tween('#ask', { opacity: [1, 0], y: [0, -80], blur: [0, 16] }, { at: OPEN - .1, dur: .4, ease: 'inCubic' });
+  for (const k in P0) s.tween('.panel', { [k]: [P0[k], P1[k]] }, { at: OPEN, dur: .95, ease: 'inOutQuart' });
+  s.tween('.lakewrap', { clipPath: ['circle(0% at 75% 58%)', 'circle(120% at 75% 58%)'] }, { at: OPEN, dur: 1.1, ease: 'inOutCubic' });
+  s.tween('.lake', { scale: [1.15, 1.03] }, { at: OPEN, dur: 5, ease: 'linear' });
+  s.tween('.edit', { opacity: [0, 1] }, { at: OPEN + .55, dur: .3, ease: 'linear' });
+
+  const rows = [['Story', [[0, 380, '#8a5a36'], [390, 340, '#8a5a36'], [740, 460, '#8a5a36']]], ['Picture', [[0, 380, 'cup'], [390, 340, 'cup'], [740, 460, 'cheers']]], ['Type', [[60, 260, '#ffab3d'], [430, 240, '#ffab3d'], [820, 330, '#ffab3d']]], ['Motion', []], ['Sound', [[0, 1200, 'wave']]]];
+  const box = s.$('#tracks'), rnd = random('wave');
+  rows.forEach(([name, clips], r) => {
+    const d = document.createElement('div'); d.className = 'track'; d.style.top = 546 + r * 62 + 'px'; d.innerHTML = `<i>${name}</i>`; box.append(d);
+    s.tween(d, { opacity: [0, 1], x: [-30, 0] }, { at: OPEN + .75 + r * .06, dur: .5, ease: 'outExpo' });
+    clips.forEach(([x, w, c], i) => {
+      const e = document.createElement('div'); e.className = 'clip'; e.style.cssText = `left:${170 + x}px;width:${w}px;background:${c[0] === '#' ? c : '#3a2a1e'}`;
+      if (c === 'cup' || c === 'cheers') for (let k = 0; k < 3; k++) e.innerHTML += `<img src="img/${c}.jpg" style="left:${k * 200}px;height:${100 + 20}px">`;
+      if (c === 'wave') { e.style.background = '#2d3a35'; let p = ''; for (let k = 0; k < 150; k++) { const h = 5 + 32 * Math.abs(Math.sin(k * .21) * .5 + rnd() * .5) * (.4 + .6 * Math.sin(k / 150 * Math.PI)); p += `<rect x="${k * 8 + 3}" y="${23 - h / 2}" width="4" height="${h}" rx="2"/>`; } e.innerHTML = `<svg width="1200" height="46" fill="#9fe0c4">${p}</svg>`; }
+      d.append(e); const at = OPEN + .95 + r * .13 + i * .1;
+      s.tween(e, { scaleX: [0, 1], opacity: [0, 1] }, { at, dur: .6, ease: 'outExpo' }); if (!i) s.sfx('tick', at, { note: 64 + [0, 3, 7, 10, 12][r], gain: .8 });
+    });
+    if (name === 'Motion') [70, 170, 330, 440, 540, 690, 830, 960, 1140].forEach((x, i) => {
+      const k = document.createElement('div'); k.className = 'key'; k.style.left = 170 + x + 'px'; d.append(k);
+      s.tween(k, { scale: [0, 1], rotate: [-90, 45], opacity: [0, 1] }, { at: OPEN + 1.3 + i * .035, dur: .5, ease: 'spring(.3)' });
+    });
+  });
+  const head = s.$('.head'), clock = s.$('.clock'), run = t => map(t, RUN, FULL + .1, 0, 1, 'inOutSine');
+  s.frame(t => { const p = run(t); head.style.left = 214 + p * 1200 + 'px'; const f = Math.floor(p * 12 + 1e-6); clock.textContent = '00:' + String(f).padStart(2, '0'); });
+
+  // The ad: first a wireframe in the preview, then finished pictures behind the playhead, then full screen.
+  const ad = s.$('.ad'), k0 = 853 / 1920;
+  s.tween(ad, { opacity: [0, 1] }, { at: OPEN + .7, dur: .35, ease: 'linear' });
+  s.tween(ad, { x: [534, 534], y: [122, 122], scale: [k0, k0], borderRadius: ['56px', '56px'] }, { at: 0, dur: .01 });
+  s.tween(ad, { x: 0, y: 0, scale: 1, borderRadius: '0px' }, { at: FULL, dur: .85, ease: 'inOutQuart' });
+  s.tween('.wire path, .wire ellipse', { opacity: [0, 1] }, { at: OPEN + .9, dur: .4, stagger: .07 });
+  s.tween('#a', { clipPath: ['inset(0% 100% 0% 0%)', 'inset(0% 0% 0% 0%)'] }, { at: RUN + .1, dur: 1.5, ease: 'inOutCubic' });
+  s.tween('.cup', { scale: [1.22, 1.04], x: [60, 0] }, { at: RUN, dur: 4.6, ease: 'outCubic' });
+  s.sfx('riser', FULL + .45, { dur: 1.5, gain: .7 }).sfx('thud', FULL + .5, { gain: .8 });
+  rise(s, '#a1', FULL + .2, { y: 90, stagger: .14 });
+  const B = FULL + 1.65, C = B + 2.35;
+  s.tween('#b', { clipPath: ['circle(0% at 29% 65%)', 'circle(120% at 29% 65%)'] }, { at: B, dur: .7, ease: 'inOutCubic' });
+  s.tween('.order', { rotateX: [38, 0], rotateY: [-26, -5], y: [420, 0], z: [-300, 0], opacity: [0, 1] }, { at: B + .22, dur: 1.05, ease: 'outExpo' }).to('.order', { rotateY: 5 }, { at: B + 1.27, dur: 1.5, ease: 'linear' });
+  s.tween('.bar div', { scaleX: [.06, 1] }, { at: B + .65, dur: .95, ease: 'inOutCubic' });
+  s.count('.eta span', 4, 0, { at: B + .65, dur: .95, ease: 'inOutCubic', format: n => String(Math.max(1, Math.ceil(n - .02))) });
+  s.tween('.e1', { y: [0, -40], opacity: [1, 0], blur: [0, 10] }, { at: B + 1.42, dur: .18, ease: 'inCubic' }).tween('.e2', { y: [46, 0], opacity: [0, 1], blur: [12, 0] }, { at: B + 1.5, dur: .45, ease: 'outExpo' });
+  s.sfx('whoosh', B + .3, { gain: .8 }).sfx('chime', B + 1.55, { note: 76, gain: .8 });
+  s.tween('#c', { x: [1920, 0] }, { at: C, dur: .6, ease: 'inOutQuart' }).tween('.order', { x: [0, -900] }, { at: C, dur: .6, ease: 'inOutQuart' });
+  s.tween('.cheers', { scale: [1.25, 1.05] }, { at: C, dur: 2, ease: 'outCubic' });
+  rise(s, '#c1', C + .3, { y: 80 }); s.sfx('whoosh', C + .3, { gain: .8 });
+});
+
+v.scene('list', { dur: 6.05, overlap: .75, in: { type: 'wipe', dir: 'right', dur: .75, ease: 'inOutCubic' }, intent: 'Show the range, then prove one item by using it' }, s => {
+  const names = ['Launch films', 'Product demos', 'Kinetic type', 'Explainers', 'Voice-overs', 'Captions', 'Sound design', 'Data stories', 'Camera moves', 'Colour grading', 'Logo stings', 'Vertical shorts', 'Motion blur', 'Morphs'];
+  const box = s.$('#items'), stop = 9, els = names.map(n => { const d = document.createElement('div'); d.className = 'item'; d.textContent = n; d.dataset.allow = 'all'; box.append(d); return d; });
+  const G = 3.0; // the list has settled; the winner becomes a control
+  s.frame(t => {
+    const pos = map(t, .1, 2.45, -.6, stop, 'outCubic'), open = map(t, G - .25, G + .35, 0, 1, 'inOutCubic'), wind = t < 2.3 ? Math.min(1, t / .3) : 1;
+    els.forEach((e, i) => {
+      const d = i - pos, near = Math.max(0, 1 - Math.abs(d)), win = i === stop;
+      const y = d * 112 - (win ? 42 * open : 0), out = win ? 1 : 1 - open;
+      e.style.opacity = wind * out * Math.max(0, lerp(.34, 1, near) - Math.max(0, Math.abs(d) - 3) * .16);
+      e.style.transform = `translateY(${y + (win ? 0 : Math.sign(d) * open * 90)}px) scale(${lerp(.8, 1, near) - (win ? .12 * open : 0)})`;
+      e.style.filter = !win && open > 0 ? `blur(${open * 14}px)` : 'none';
+    });
+  });
+  for (let i = 1; i <= stop; i++) s.sfx('tick', .1 + 2.35 * (1 - Math.cbrt(1 - (i + .1) / (stop + .6))), { note: [60, 63, 67, 70, 72][i % 5], gain: .6 });
+  s.tween('.pill', { opacity: [0, 1] }, { at: G - .1, dur: .25, ease: 'linear' }).tween('.pill', { scaleX: [.62, 1], scaleY: [.5, 1] }, { at: G - .2, dur: .8, ease: 'spring(.18)' });
+  const D0 = 3.95, D1 = 5.35, knob = s.$('.knob'), g = t => map(t, D0, D1, 0, 1, 'inOutCubic');
+  s.frame(t => { const p = g(t); knob.style.left = 72 + 816 * p + 'px'; by('.violet').style.opacity = clamp(p * 2, 0, 1); by('.teal').style.opacity = clamp(p * 2 - 1, 0, 1); });
+  s.tween('.knob', { scale: [1, 1.25] }, { at: D0 - .15, dur: .2, ease: 'outCubic' });
+  const cur = s.$('.cursor');
+  s.frame(t => { const a = map(t, 3.15, D0 - .1, 0, 1, 'inOutCubic'), x = lerp(960, 556, a) + 816 * g(t), y = lerp(980, 594, a); cur.style.transform = `translate(${x - 8}px,${y - 5}px) scale(${t > D0 - .1 ? .88 : 1})`; });
+  s.tween(cur, { opacity: [0, 1] }, { at: 3.15, dur: .2, ease: 'linear' });
+  s.tween('.sky', { scale: [1.18, 1.03] }, { at: 0, dur: 6.2, ease: 'linear' });
+  s.sfx('pop', G, { gain: .8 }).sfx('riser', D1, { dur: 1.4, gain: .5 });
+});
+
+v.scene('screens', { dur: 5.35, overlap: .6, intent: 'The same film fits any screen' }, s => {
+  const T = [.0, 1.55, 2.55, 3.55], S = [[1560, 878], [520, 924], [900, 900], [1980, 1140]], f = s.$('.frame'), im = s.$('.frame img'), rim = s.$('.rim');
+  s.frame(t => {
+    const q = map(t, .05, .75, 0, 1, 'inOutQuart'); let w = lerp(960, 1560, q), h = lerp(240, 878, q); // grows out of the slider
+    for (let i = 1; i < 4; i++) { const p = map(t, T[i] - .12, T[i] + .55, 0, 1, 'inOutQuart'); w = lerp(w, S[i][0], p); h = lerp(h, S[i][1], p); }
+    const x = 960 - w / 2, y = 540 - h / 2;
+    for (const e of [f, rim]) Object.assign(e.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); const z = 1.14 - t * .02; im.style.cssText = `left:${-58 - x}px;top:${-32 - y}px;transform:scale(${z})`;
+  });
+  s.tween('.frame, .rim', { opacity: [0, 1] }, { at: 0, dur: .16, ease: 'linear' }).tween('.bg, .dim', { opacity: [0, 1] }, { at: .1, dur: .5, ease: 'inOutSine' });
+  s.sfx('whoosh', .4, { gain: .7, dur: .6 });
+  rise(s, '#for', .5);
+  s.$$('.swap').forEach((e, i) => { rise(s, e, i ? T[i] + .12 : .55, { by: 'chars', stagger: .018, y: 90, dur: .65, out: i < 3 ? T[i + 1] - .12 : 0 }); s.sfx(i ? 'whoosh' : 'pop', T[i] + .15, { gain: .6, dur: .5 }); });
+});
+
+v.scene('end', { dur: 5.6, overlap: .8, in: { type: 'wipe', dir: 'right', dur: .8, ease: 'inOutCubic' }, intent: 'How to get it, and what it is called' }, s => {
+  s.tween('.sky', { scale: [1.2, 1.03] }, { at: 0, dur: 5.6, ease: 'outCubic' });
+  s.tween('.cmd', { y: [140, 0], opacity: [0, 1], blur: [16, 0] }, { at: .45, dur: .8, ease: 'outExpo' });
+  s.type('#cmd', { at: .75, cps: 70 });
+  const K = 2.25, cur = s.$('.cursor'), [c1, c2] = s.$$('.copy span');
+  pointer(s, cur, [[1.35, 1180, 930], [2.1, 1682, 545], [2.6, 1682, 545], [3.1, 1700, 1130]], [K]);
+  s.tween(cur, { opacity: [0, 1] }, { at: 1.35, dur: .2, ease: 'linear' });
+  s.tween('.copy', { scale: [1, .92] }, { at: K - .08, dur: .08, ease: 'linear' }).to('.copy', { scale: 1 }, { at: K, dur: .5, ease: 'spring(.4)' });
+  s.tween(c1, { y: [0, -80], opacity: [1, 0] }, { at: K, dur: .3, ease: 'inOutCubic' }).tween(c2, { y: [80, 0], opacity: [0, 1] }, { at: K, dur: .35, ease: 'outCubic' });
+  s.sfx('pop', K, { gain: 1.1 });
+  const L = 2.95;
+  s.tween('.cmd', { y: -60, opacity: 0, blur: 18, scale: .94 }, { at: L - .1, dur: .32, ease: 'inCubic' });
+  s.tween('.mark', { scale: [.3, 1], rotate: [-24, 0], opacity: [0, 1] }, { at: L + .1, dur: .9, ease: 'spring(.28)' });
+  s.tween(split(s.$('#name'), 'chars'), { y: [130, 0], opacity: [0, 1], blur: [16, 0] }, { at: L + .2, dur: .95, ease: 'outExpo', stagger: .022 });
+  rise(s, '#free', L + .75);
+  s.sfx('chime', L + .25, { note: 76, gain: 1.2 }).sfx('thud', L + .15, { gain: .6 });
+});
+
+// The playhead that carries each change of place.
+const bar = by('#play'), wipes = v.scenes.filter(x => ['make', 'list', 'end'].includes(x.name)).map(x => [x.start, x.name === 'list' ? .75 : .8]);
+v.frame(t => { const w = wipes.find(([a, d]) => t >= a && t <= a + d); bar.style.display = w ? '' : 'none'; if (w) bar.style.left = map(t, w[0], w[0] + w[1], 0, 1920, 'inOutCubic') + 'px'; });
+wipes.forEach(([a]) => v.sfx('whoosh', a + .45, { dur: .8, gain: .9 }));
+v.ready();
+</script>
+</html>
