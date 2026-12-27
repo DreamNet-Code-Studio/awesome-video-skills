@@ -6,7 +6,7 @@
 
 **Pídele un vídeo a Claude. Recibe uno terminado.**
 
-Una skill que enseña a Claude a planear, dibujar, animar, narrar, sonorizar y revisar un vídeo.<br>Cada movimiento de arriba es código escrito por Claude, sobre fotografías de dominio público. Sin After Effects y sin modelo de vídeo.
+**Awesome Video** es una skill de vídeo gratuita para Claude Code. Enseña a Claude a planear, dibujar, animar, narrar, sonorizar y revisar un vídeo.<br>Cada movimiento de arriba es código escrito por Claude, sobre fotografías de dominio público. Sin After Effects y sin modelo de vídeo.
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [हिन्दी](README.hi.md) · [नेपाली](README.ne.md)
 

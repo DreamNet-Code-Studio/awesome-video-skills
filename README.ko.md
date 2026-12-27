@@ -6,7 +6,7 @@
 
 **Claude에게 영상을 부탁하면 완성본이 나옵니다.**
 
-기획, 그림, 애니메이션, 음성, 음악, 검수까지 Claude에게 가르치는 스킬입니다.<br>위의 모든 움직임은 Claude가 쓴 코드이고, 배경 사진은 퍼블릭 도메인입니다. After Effects도, 영상 생성 모델도 쓰지 않았습니다.
+**Awesome Video**는 Claude Code용 무료 영상 스킬입니다. 기획, 그림, 애니메이션, 음성, 음악, 검수까지 Claude에게 가르칩니다.<br>위의 모든 움직임은 Claude가 쓴 코드이고, 배경 사진은 퍼블릭 도메인입니다. After Effects도, 영상 생성 모델도 쓰지 않았습니다.
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [हिन्दी](README.hi.md) · [नेपाली](README.ne.md)
 

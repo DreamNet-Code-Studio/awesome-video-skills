@@ -6,7 +6,7 @@
 
 **Claude に動画を頼むと、完成した動画が届く。**
 
-企画、作画、アニメーション、ナレーション、音楽、そして確認までを Claude に教えるスキルです。<br>上の動きはすべて Claude が書いたコードです。背景の写真はパブリックドメインです。After Effects も動画生成モデルも使っていません。
+**Awesome Video** は、Claude Code 用の無料の動画スキルです。企画、作画、アニメーション、ナレーション、音楽、そして確認までを Claude に教えます。<br>上の動きはすべて Claude が書いたコードです。背景の写真はパブリックドメインです。After Effects も動画生成モデルも使っていません。
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [हिन्दी](README.hi.md) · [नेपाली](README.ne.md)
 

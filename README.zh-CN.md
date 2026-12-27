@@ -6,7 +6,7 @@
 
 **向 Claude 要一支视频，拿到的就是成片。**
 
-这个技能教 Claude 策划、绘制、制作动画、配音、配乐并检查一支视频。<br>上面的每一个动作都是 Claude 用代码写的，背景照片属于公共领域。没有 After Effects，也没有视频模型。
+**Awesome Video** 是一个免费的 Claude Code 视频技能，它教 Claude 策划、绘制、制作动画、配音、配乐并检查一支视频。<br>上面的每一个动作都是 Claude 用代码写的，背景照片属于公共领域。没有 After Effects，也没有视频模型。
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [हिन्दी](README.hi.md) · [नेपाली](README.ne.md)
 
