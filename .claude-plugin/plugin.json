@@ -1,10 +1,10 @@
 {
   "name": "awesome-video",
   "version": "1.1.0",
-  "description": "Finished videos from code: motion design, voice, music, colour and self-checking. Free and local.",
+  "description": "Video skill for Claude Code. Makes finished MP4 videos from code: launch films, explainers, shorts and edits of real footage, with voice, music and self-checking. Free and local.",
   "author": { "name": "Awesome Video Skills", "url": "https://github.com/awesome-video-skills" },
   "homepage": "https://github.com/awesome-video-skills/awesome-video-skills",
   "repository": "https://github.com/awesome-video-skills/awesome-video-skills",
   "license": "MIT",
-  "keywords": ["video", "motion-graphics", "animation", "mp4", "shorts", "explainer"]
+  "keywords": ["video", "video-editing", "motion-graphics", "animation", "launch-video", "explainer", "shorts", "captions", "text-to-speech", "mp4"]
 }

@@ -1,14 +1,14 @@
 {
   "name": "awesome-video-skills",
   "owner": { "name": "Awesome Video Skills", "url": "https://github.com/awesome-video-skills" },
-  "metadata": { "description": "Skills that make Claude produce finished videos from code." },
+  "metadata": { "description": "A video skill for Claude Code that makes finished videos from code." },
   "plugins": [
     {
       "name": "awesome-video",
       "source": "./",
-      "description": "Finished videos from code: motion design, voice, music, colour and self-checking. Free and local.",
+      "description": "Video skill for Claude Code. Makes finished MP4 videos from code: launch films, explainers, shorts and edits of real footage, with voice, music and self-checking. Free and local.",
       "category": "design",
-      "keywords": ["video", "motion-graphics", "animation", "mp4", "shorts", "explainer"]
+      "keywords": ["video", "video-editing", "motion-graphics", "animation", "launch-video", "explainer", "shorts", "captions", "text-to-speech", "mp4"]
     }
   ]
 }
