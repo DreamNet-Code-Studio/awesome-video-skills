@@ -150,6 +150,25 @@
           const cs = split(pick(el, target)[0], 'chars');
           return api.frame(lt => cs.forEach((c, i) => { c.style.visibility = lt >= t.at + i / t.cps ? 'visible' : 'hidden'; }));
         },
+        // rise('h1', .3, {by, y, blur, dur, stagger, out}): words arrive out of focus from just below,
+        // and leave the same way, faster, at "out" (scene seconds).
+        rise(target, at, t) {
+          t = Object.assign({ by: 'words', y: 60, blur: 18, dur: .8, stagger: .07 }, t);
+          const w = [].concat(...pick(el, target).map(e => split(e, t.by)));
+          api.tween(w, { y: [t.y, 0], blur: [t.blur, 0], opacity: [0, 1] }, { at, dur: t.dur, ease: 'outExpo', stagger: t.stagger });
+          return t.out ? api.tween(w, { y: -t.y * .65, blur: t.blur, opacity: 0 }, { at: t.out, dur: .28, ease: 'inCubic', stagger: Math.min(.02, t.stagger) }) : api;
+        },
+        // cursor('.cursor', [[time, x, y], ...], [clickTimes]): a pointer that travels on a slight arc
+        // and squeezes when it clicks. Put the element at the top left; x, y is where its tip points.
+        cursor(target, keys, clicks, tip) {
+          const e = pick(el, target)[0]; tip = tip || [0, 0]; e.style.transformOrigin = tip[0] + 'px ' + tip[1] + 'px';
+          return api.frame(lt => {
+            let x = keys[0][1], y = keys[0][2];
+            for (let i = 1; i < keys.length; i++) { const a = keys[i - 1], b = keys[i]; if (lt >= a[0]) { const p = map(lt, a[0], b[0], 0, 1, 'inOutCubic'); x = lerp(a[1], b[1], p); y = lerp(a[2], b[2], p) - Math.sin(p * Math.PI) * Math.abs(b[1] - a[1]) * .06; } }
+            const k = (clicks || []).reduce((m, c) => m - .2 * Math.max(0, 1 - Math.abs(lt - c) / .11), 1);
+            e.style.transform = 'translate(' + (x - tip[0]) + 'px,' + (y - tip[1]) + 'px) scale(' + k + ')';
+          });
+        },
         // Runs on every frame: fn(sceneSeconds, progress 0..1). Must not keep state.
         frame(fn) { frames.push({ s, fn }); return api; },
         // camera([{at, x, y, scale, rotate, ease}]) moves the scene's .cam element. If the scene
