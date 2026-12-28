@@ -27,6 +27,13 @@ Or, inside Claude Code:
 /plugin install awesome-video@awesome-video-skills
 ```
 
+For Codex or Cursor, name the agent. The skill goes into `.agents/skills/awesome-video` in your project:
+
+```bash
+npx skills add awesome-video-skills/awesome-video-skills -a codex
+npx skills add awesome-video-skills/awesome-video-skills -a cursor
+```
+
 You need [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) and Chrome, Edge, Brave or Chromium. For narration, add [uv](https://docs.astral.sh/uv/). There is no account, no API key and no watermark.
 
 It is built for Claude Code. It uses the open [Agent Skills](https://agentskills.io) format, and it also works in Codex and Cursor. If another agent gives you trouble, [tell us](https://github.com/awesome-video-skills/awesome-video-skills/issues).
