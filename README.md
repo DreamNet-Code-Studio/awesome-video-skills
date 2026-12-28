@@ -29,7 +29,7 @@ Or, inside Claude Code:
 
 You need [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) and Chrome, Edge, Brave or Chromium. For narration, add [uv](https://docs.astral.sh/uv/). There is no account, no API key and no watermark.
 
-It is built for Claude Code. It uses the open [Agent Skills](https://agentskills.io) format, and it has also been run in Codex. If another agent gives you trouble, [tell us](https://github.com/awesome-video-skills/awesome-video-skills/issues).
+It is built for Claude Code. It uses the open [Agent Skills](https://agentskills.io) format, and it also works in Codex and Cursor. If another agent gives you trouble, [tell us](https://github.com/awesome-video-skills/awesome-video-skills/issues).
 
 This is one skill that you install, not a list of links. Guides: [install](https://awesome-video-skills.github.io/install/) · [how the launch film was made](https://awesome-video-skills.github.io/examples/launch-video/) · [turn a CSV into a video](https://awesome-video-skills.github.io/examples/csv-to-video/) · [same prompt, with and without the skill](https://awesome-video-skills.github.io/examples/sky-pinball/)
 
