@@ -25,7 +25,14 @@ npx skills add awesome-video-skills/awesome-video-skills
 /plugin install awesome-video@awesome-video-skills
 ```
 
-需要 [Node 20+](https://nodejs.org)、[ffmpeg](https://ffmpeg.org)，以及 Chrome、Edge、Brave 或 Chromium。需要旁白时再装 [uv](https://docs.astral.sh/uv/)。不用注册账号，不用 API 密钥，也没有水印。
+用 Codex 或 Cursor 时，请写明代理名称。技能会装进项目里的 `.agents/skills/awesome-video`：
+
+```bash
+npx skills add awesome-video-skills/awesome-video-skills -a codex
+npx skills add awesome-video-skills/awesome-video-skills -a cursor
+```
+
+需要 [Node 20+](https://nodejs.org)、[ffmpeg](https://ffmpeg.org)，以及 Chrome、Edge、Brave 或 Chromium。需要旁白或剪辑口播时再装 [uv](https://docs.astral.sh/uv/)。不用注册账号，不用 API 密钥，也没有水印。
 
 ## 然后直接说
 
@@ -34,6 +41,10 @@ npx skills add awesome-video-skills/awesome-video-skills
 > 用 40 秒的视频加旁白，讲清楚二维码破损了为什么还能扫。
 
 > 把 `sales.csv` 做成竖屏视频，讲讲我们业绩最好的那个月。
+
+> 给我的网站 example.com 做一支 25 秒的影片，用真实的页面。
+
+> 这是我讲了四分钟的视频。剪掉停顿和口误，做成带字幕的竖屏短片。
 
 > 把 `interview.mov` 的 0:40 到 1:25 剪出来，改成竖屏，色调暖一点。
 
@@ -62,6 +73,8 @@ npx skills add awesome-video-skills/awesome-video-skills
 | **动态设计** | 形状变形、路径动画、遮罩、弹性、可变宽度字体、3D、快门式运动模糊 |
 | **镜头** | 推、拉、摇，多图层视差 |
 | **剪辑** | 逐帧精确的实拍素材、变速、重新构图、J 切与 L 切 |
+| **你的产品** | 从网站或本地应用抓取真实的画面、颜色、字体和文案 |
+| **口播视频** | 在本机转写，建议剪掉哪些停顿、口头禅和说错重来的地方，再按测得的逐词时间加字幕 |
 | **调色** | 暗部、中间调、亮部，胶片颗粒，从正午到深夜的场景 |
 | **人声** | 在本机运行的自然旁白，带估算的逐词时间，可用于字幕 |
 | **声音** | 根据时间线生成音乐和音效，人声出现时自动压低，混音到 -14 LUFS |
@@ -75,13 +88,14 @@ npx skills add awesome-video-skills/awesome-video-skills
 
 **声音来自画面。**时间线上每一次落点都会留下标记，配乐就按这些标记生成。
 
-**自己检查自己。**`check.mjs` 会打开影片逐项测量：字太小、文字重叠、颜色看不清、停留太短、画面静止、响度不对。之后 Claude 再看缩略图总表，修掉数字看不出来的问题。
+**自己检查自己。**`check.mjs` 会打开影片逐项测量：字太小、文字重叠、颜色看不清、停留太短、画面静止、场景像幻灯片一样停住、响度不对。之后 Claude 再看缩略图总表，修掉数字看不出来的问题。
 
 ## 它做不到的
 
 - 它负责绘制和剪辑，不会生成逼真的人物或场景。需要这些时，请用自己的素材或视频模型，再拿到这里剪。
 - Claude 能测量声音，但听不见。发布前请自己听一遍。
 - 内置音乐比较简单。重要的发布最好用有授权的曲子，技能可以帮你混进去。
+- 口播的剪辑只是建议。Claude 可能把有意的重复当成口误，请看一遍它删掉的内容。这项功能目前只用英语测试过。
 - 英语旁白效果最好，其他语言可用，但质量不一。
 
 ## 参与

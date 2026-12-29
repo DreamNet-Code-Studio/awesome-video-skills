@@ -25,7 +25,14 @@ Ou dans Claude Code :
 /plugin install awesome-video@awesome-video-skills
 ```
 
-Il faut [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) et Chrome, Edge, Brave ou Chromium. Pour la narration, ajoutez [uv](https://docs.astral.sh/uv/). Ni compte, ni clé d’API, ni filigrane.
+Pour Codex ou Cursor, précisez l’agent. La skill s’installe dans `.agents/skills/awesome-video`, dans votre projet :
+
+```bash
+npx skills add awesome-video-skills/awesome-video-skills -a codex
+npx skills add awesome-video-skills/awesome-video-skills -a cursor
+```
+
+Il faut [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) et Chrome, Edge, Brave ou Chromium. Pour la narration et pour couper une vidéo parlée, ajoutez [uv](https://docs.astral.sh/uv/). Ni compte, ni clé d’API, ni filigrane.
 
 ## Ensuite, demandez
 
@@ -34,6 +41,10 @@ Il faut [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) et Chrome, 
 > Explique en 40 secondes, avec une voix, pourquoi un QR code abîmé se lit encore.
 
 > Transforme `sales.csv` en vidéo verticale sur notre meilleur mois.
+
+> Fais un film de 25 secondes sur mon site, example.com. Utilise les vrais écrans.
+
+> Me voici en train de parler pendant quatre minutes. Coupe les pauses et les erreurs, et fais-en un short vertical sous-titré.
 
 > Garde le passage de 0:40 à 1:25 de `interview.mov`, mets-le en vertical et réchauffe un peu l’image.
 
@@ -62,6 +73,8 @@ Il faut [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) et Chrome, 
 | **Animation** | Formes qui se transforment, trajectoires, masques, ressorts, lettres à largeur variable, 3D, flou de mouvement |
 | **Caméra** | Avancées, travellings et parallaxe sur autant de plans que voulu |
 | **Montage** | Vraies images au photogramme près, variations de vitesse, recadrage, coupes en J et en L |
+| **Votre produit** | Capture les vrais écrans, couleurs, polices et textes d’un site ou d’une application locale |
+| **Vidéos parlées** | Transcrit sur votre ordinateur, propose les pauses, tics de langage et faux départs à couper, puis sous-titre avec le temps mesuré de chaque mot |
 | **Couleur** | Ombres, tons moyens, hautes lumières, grain, scènes qui passent de midi à la nuit |
 | **Voix** | Narration naturelle sur votre ordinateur, avec une estimation du temps de chaque mot pour les sous-titres |
 | **Son** | Musique et effets créés à partir de la timeline, atténués sous la voix, mixés à -14 LUFS |
@@ -75,13 +88,14 @@ Il faut [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) et Chrome, 
 
 **Le son vient de l’image.** Chaque impact laisse une marque sur la timeline, et la bande-son est construite à partir de ces marques.
 
-**Elle se vérifie.** `check.mjs` mesure les textes trop petits, les mots qui se chevauchent, les couleurs illisibles, les phrases trop brèves, les moments figés et le volume. Puis Claude regarde une planche-contact et corrige ce que les chiffres ne voient pas.
+**Elle se vérifie.** `check.mjs` mesure les textes trop petits, les mots qui se chevauchent, les couleurs illisibles, les phrases trop brèves, les moments figés, les scènes immobiles comme des diapositives et le volume. Puis Claude regarde une planche-contact et corrige ce que les chiffres ne voient pas.
 
 ## Limites
 
 - Elle dessine et monte. Elle ne génère pas de personnes ni de lieux réalistes : apportez vos images, ou celles d’un modèle vidéo, et montez-les ici.
 - Claude mesure le son mais ne l’entend pas. Écoutez une fois avant de publier.
 - La musique intégrée est simple. Un morceau sous licence sert mieux un grand lancement, et la skill sait le mixer.
+- Les coupes d’une vidéo parlée sont des propositions. Claude peut prendre une répétition voulue pour une erreur : lisez la liste de ce qui a été retiré. Testé en anglais seulement.
 - La voix est meilleure en anglais. Les autres langues marchent, avec une qualité inégale.
 
 ## Contribuer

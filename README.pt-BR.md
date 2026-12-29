@@ -25,7 +25,14 @@ Ou dentro do Claude Code:
 /plugin install awesome-video@awesome-video-skills
 ```
 
-Você precisa do [Node 20+](https://nodejs.org), do [ffmpeg](https://ffmpeg.org) e de Chrome, Edge, Brave ou Chromium. Para narração, instale o [uv](https://docs.astral.sh/uv/). Não há conta, chave de API nem marca d’água.
+Para Codex ou Cursor, informe o agente. A skill vai para `.agents/skills/awesome-video`, dentro do seu projeto:
+
+```bash
+npx skills add awesome-video-skills/awesome-video-skills -a codex
+npx skills add awesome-video-skills/awesome-video-skills -a cursor
+```
+
+Você precisa do [Node 20+](https://nodejs.org), do [ffmpeg](https://ffmpeg.org) e de Chrome, Edge, Brave ou Chromium. Para narração e para cortar vídeos falados, instale o [uv](https://docs.astral.sh/uv/). Não há conta, chave de API nem marca d’água.
 
 ## Depois é só pedir
 
@@ -34,6 +41,10 @@ Você precisa do [Node 20+](https://nodejs.org), do [ffmpeg](https://ffmpeg.org)
 > Explique em 40 segundos, com voz, por que um QR code danificado ainda funciona.
 
 > Transforme `sales.csv` em um vídeo vertical sobre o nosso melhor mês.
+
+> Faça um filme de 25 segundos sobre o meu site, example.com. Use as telas reais.
+
+> Aqui estou eu falando por quatro minutos. Corte as pausas e os erros e faça um short vertical com legendas.
 
 > Corte `interview.mov` de 0:40 a 1:25, deixe na vertical e com a cor um pouco mais quente.
 
@@ -62,6 +73,8 @@ Você precisa do [Node 20+](https://nodejs.org), do [ffmpeg](https://ffmpeg.org)
 | **Animação** | Formas que se transformam, trajetórias, máscaras, molas, letras que mudam de largura, 3D e desfoque de movimento |
 | **Câmera** | Aproximações, movimentos laterais e paralaxe com quantas camadas quiser |
 | **Montagem** | Filmagens com quadros exatos, variação de velocidade, reenquadramento, cortes em J e em L |
+| **Seu produto** | Captura telas, cores, fontes e textos reais de um site ou app local |
+| **Vídeos falados** | Transcreve no seu computador, sugere quais pausas, vícios de fala e recomeços cortar, e põe legendas com o tempo medido de cada palavra |
 | **Cor** | Sombras, médios e luzes, grão, cenas que vão do meio-dia à noite |
 | **Voz** | Narração natural no seu computador, com o tempo estimado de cada palavra para as legendas |
 | **Som** | Música e efeitos criados a partir da linha do tempo, que abaixam sob a voz, em -14 LUFS |
@@ -75,13 +88,14 @@ Você precisa do [Node 20+](https://nodejs.org), do [ffmpeg](https://ffmpeg.org)
 
 **O som nasce da imagem.** Cada impacto na linha do tempo deixa uma marca, e a trilha é feita dessas marcas.
 
-**Ele confere o próprio trabalho.** `check.mjs` mede texto pequeno, palavras que se chocam, cores ilegíveis, frases que somem cedo demais, momentos parados e volume. Depois o Claude olha uma folha de contato e corrige o que os números não mostram.
+**Ele confere o próprio trabalho.** `check.mjs` mede texto pequeno, palavras que se chocam, cores ilegíveis, frases que somem cedo demais, momentos parados, cenas imóveis como slides e volume. Depois o Claude olha uma folha de contato e corrige o que os números não mostram.
 
 ## Limites
 
 - Ele desenha e monta. Não gera pessoas nem lugares realistas: para isso, traga filmagens ou use um modelo de vídeo e monte aqui.
 - O Claude mede o som, mas não ouve. Escute uma vez antes de publicar.
 - A música incluída é simples. Uma faixa licenciada melhora um lançamento importante, e a skill sabe mixá-la.
+- Os cortes de um vídeo falado são sugestões. O Claude pode confundir uma repetição proposital com um erro, então leia a lista do que ele tirou. Só testamos isso em inglês.
 - A voz é melhor em inglês. Outros idiomas funcionam, com qualidade irregular.
 
 ## Contribua

@@ -25,7 +25,14 @@ Oder in Claude Code:
 /plugin install awesome-video@awesome-video-skills
 ```
 
-Du brauchst [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) und Chrome, Edge, Brave oder Chromium. Für Sprecherstimmen kommt [uv](https://docs.astral.sh/uv/) dazu. Kein Konto, kein API-Schlüssel, kein Wasserzeichen.
+Für Codex oder Cursor gibst du den Agenten an. Der Skill landet in `.agents/skills/awesome-video` in deinem Projekt:
+
+```bash
+npx skills add awesome-video-skills/awesome-video-skills -a codex
+npx skills add awesome-video-skills/awesome-video-skills -a cursor
+```
+
+Du brauchst [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) und Chrome, Edge, Brave oder Chromium. Für Sprecherstimmen und zum Schneiden gesprochener Videos kommt [uv](https://docs.astral.sh/uv/) dazu. Kein Konto, kein API-Schlüssel, kein Wasserzeichen.
 
 ## Dann einfach fragen
 
@@ -34,6 +41,10 @@ Du brauchst [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) und Chr
 > Erkläre in 40 Sekunden mit Stimme, warum ein beschädigter QR-Code noch lesbar ist.
 
 > Mach aus `sales.csv` ein Hochformat-Video über unseren besten Monat.
+
+> Mach einen 25 Sekunden langen Film über meine Website example.com. Nimm die echten Ansichten.
+
+> Hier rede ich vier Minuten lang. Schneide Pausen und Versprecher heraus und mach daraus ein Hochformat-Short mit Untertiteln.
 
 > Schneide aus `interview.mov` den Teil von 0:40 bis 1:25, mach ihn hochkant und die Farben etwas wärmer.
 
@@ -62,6 +73,8 @@ Du brauchst [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) und Chr
 | **Motion Design** | Formen verwandeln, Bewegungspfade, Masken, Federn, Schrift mit variabler Breite, 3D, Bewegungsunschärfe |
 | **Kamera** | Fahrten, Schwenks und Parallaxe über beliebig viele Ebenen |
 | **Schnitt** | Bildgenaues Realmaterial, Tempowechsel, neuer Bildausschnitt, J- und L-Cuts |
+| **Dein Produkt** | Übernimmt echte Ansichten, Farben, Schriften und Texte aus einer Website oder lokalen App |
+| **Gesprochene Videos** | Transkribiert auf deinem Rechner, schlägt vor, welche Pausen, Füllwörter und Fehlstarts wegfallen, und setzt Untertitel nach gemessenen Wortzeiten |
 | **Farbe** | Tiefen, Mitten und Lichter, Filmkorn, Szenen von Mittag bis Nacht |
 | **Stimme** | Natürliche Sprecherstimme auf deinem Rechner, mit geschätzten Wortzeiten für Untertitel |
 | **Ton** | Musik und Effekte aus der Timeline, leiser unter der Stimme, gemischt auf -14 LUFS |
@@ -75,13 +88,14 @@ Du brauchst [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) und Chr
 
 **Der Ton kommt aus dem Bild.** Jeder Aufprall hinterlässt eine Marke auf der Timeline, und aus diesen Marken entsteht die Tonspur.
 
-**Es prüft sich selbst.** `check.mjs` misst zu kleine Schrift, Überschneidungen, unlesbare Farben, zu kurze Standzeiten, eingefrorene Stellen und Lautheit. Danach sieht Claude einen Kontaktbogen an und behebt, was Zahlen nicht zeigen.
+**Es prüft sich selbst.** `check.mjs` misst zu kleine Schrift, Überschneidungen, unlesbare Farben, zu kurze Standzeiten, eingefrorene Stellen, Szenen, die wie Folien stillstehen, und Lautheit. Danach sieht Claude einen Kontaktbogen an und behebt, was Zahlen nicht zeigen.
 
 ## Grenzen
 
 - Es zeichnet und schneidet. Fotorealistische Menschen oder Orte erzeugt es nicht: Bring eigenes Material oder Clips aus einem Videomodell mit und schneide sie hier.
 - Claude kann den Ton messen, aber nicht hören. Hör vor dem Posten einmal rein.
 - Die eingebaute Musik ist schlicht. Ein lizenzierter Titel hebt einen wichtigen Launch, und der Skill mischt ihn ein.
+- Schnitte in gesprochenen Videos sind Vorschläge. Claude kann eine gewollte Wiederholung für einen Fehler halten, also lies die Liste der entfernten Stellen. Getestet ist das bisher nur auf Englisch.
 - Die Stimmen sind auf Englisch am besten. Andere Sprachen gehen, aber in schwankender Qualität.
 
 ## Mitmachen

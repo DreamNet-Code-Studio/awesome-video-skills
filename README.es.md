@@ -25,7 +25,14 @@ O dentro de Claude Code:
 /plugin install awesome-video@awesome-video-skills
 ```
 
-Necesitas [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) y Chrome, Edge, Brave o Chromium. Para la narración, añade [uv](https://docs.astral.sh/uv/). No hay cuenta, ni clave de API, ni marca de agua.
+Para Codex o Cursor, indica el agente. La skill se instala en `.agents/skills/awesome-video`, dentro de tu proyecto:
+
+```bash
+npx skills add awesome-video-skills/awesome-video-skills -a codex
+npx skills add awesome-video-skills/awesome-video-skills -a cursor
+```
+
+Necesitas [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) y Chrome, Edge, Brave o Chromium. Para la narración y para cortar vídeos hablados, añade [uv](https://docs.astral.sh/uv/). No hay cuenta, ni clave de API, ni marca de agua.
 
 ## Después, solo pídelo
 
@@ -34,6 +41,10 @@ Necesitas [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) y Chrome,
 > Explica en 40 segundos, con voz, por qué un código QR dañado se sigue leyendo.
 
 > Convierte `sales.csv` en un vídeo vertical sobre nuestro mejor mes.
+
+> Haz una película de 25 segundos sobre mi web, example.com. Usa las pantallas reales.
+
+> Aquí estoy hablando cuatro minutos. Corta las pausas y los errores, y haz un short vertical con subtítulos.
 
 > Corta `interview.mov` y deja la parte de 0:40 a 1:25, ponla en vertical y dale un tono un poco más cálido.
 
@@ -62,6 +73,8 @@ Necesitas [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) y Chrome,
 | **Animación** | Formas que se transforman, trayectorias, máscaras, muelles, letras que cambian de ancho, 3D y desenfoque de movimiento |
 | **Cámara** | Acercamientos, recorridos y paralaje con las capas que quieras |
 | **Montaje** | Material real fotograma a fotograma, cambios de velocidad, reencuadre, cortes en J y en L |
+| **Tu producto** | Captura pantallas, colores, tipografía y textos reales de una web o una app local |
+| **Vídeos hablados** | Transcribe en tu equipo, propone qué pausas, muletillas y frases repetidas cortar, y pone subtítulos con tiempos medidos por palabra |
 | **Color** | Sombras, medios y luces, grano, escenas que pasan del mediodía a la noche |
 | **Voz** | Narración natural en tu propio equipo, con tiempos estimados por palabra para los subtítulos |
 | **Sonido** | Música y efectos creados desde la línea de tiempo, que bajan con la voz, a -14 LUFS |
@@ -75,13 +88,14 @@ Necesitas [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) y Chrome,
 
 **El sonido nace de la imagen.** Cada golpe en la línea de tiempo deja una marca, y la banda sonora se construye con ellas.
 
-**Se revisa a sí mismo.** `check.mjs` mide textos pequeños, palabras que chocan, colores ilegibles, frases que se van antes de tiempo, momentos congelados y volumen. Luego Claude mira una hoja de contactos y corrige lo que los números no ven.
+**Se revisa a sí mismo.** `check.mjs` mide textos pequeños, palabras que chocan, colores ilegibles, frases que se van antes de tiempo, momentos congelados, escenas quietas como diapositivas y volumen. Luego Claude mira una hoja de contactos y corrige lo que los números no ven.
 
 ## Límites
 
 - Dibuja y monta. No genera personas ni lugares realistas: para eso, trae tu material o usa un modelo de vídeo y móntalo aquí.
 - Claude puede medir el sonido, pero no oírlo. Escúchalo una vez antes de publicar.
 - La música incluida es sencilla. Una pista con licencia mejora un lanzamiento serio, y la skill sabe mezclarla.
+- Los cortes de un vídeo hablado son propuestas. Claude puede tomar una repetición intencionada por un error, así que lee la lista de lo que quitó. Solo lo hemos probado en inglés.
 - La voz suena mejor en inglés. Otros idiomas funcionan, con calidad menos pareja.
 
 ## Colabora
