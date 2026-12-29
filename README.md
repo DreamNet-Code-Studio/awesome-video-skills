@@ -176,7 +176,7 @@ examples/               full source of the films on this page
 - Claude can measure the sound but cannot hear it. Listen once before you post.
 - The built-in music is simple. A licensed track will lift a serious launch, and the skill can mix it in.
 - It is tested on macOS and Linux. Windows should work but has not been tested yet; reports are welcome.
-- Cuts to a talking video are proposals. Claude can mistake a deliberate repeat for a mistake, so read the list of what it removed.
+- Cuts to a talking video are proposals. Claude can mistake a deliberate repeat for a mistake, so read the list of what it removed. We have tested this in English only.
 - Voices are best in English. Other languages work, with less even quality.
 
 ## Other good tools
